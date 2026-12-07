@@ -28,6 +28,7 @@ class SettingsController extends Controller
             'assistant' => (bool) $settings->get('site.assistant', true),
             'social' => array_merge(SitePageController::SOCIAL_DEFAULTS, (array) $settings->get('site.social', [])),
             'cookie' => ConsentConfig::texts(),
+            'announcement' => app(\App\Modules\Site\Services\Announcement::class)->config(),
         ]);
     }
 
@@ -44,6 +45,13 @@ class SettingsController extends Controller
             'social' => ['array'],
             'social.*' => ['nullable', 'url:https', 'max:300'],
             'cookie' => ['array'],
+            'announcement' => ['array'],
+            'announcement.active' => ['boolean'],
+            'announcement.title' => ['nullable', 'string', 'max:120'],
+            'announcement.text' => ['nullable', 'string', 'max:300'],
+            'announcement.link' => ['nullable', 'string', 'max:200', 'regex:#^(/|https://)#'],
+            'announcement.button' => ['nullable', 'string', 'max:40'],
+            'announcement.until' => ['nullable', 'date_format:Y-m-d'],
             'cookie.policy_url' => ['nullable', 'string', 'max:200', 'regex:#^(/|https://)#'],
         ];
         foreach (self::COOKIE_TEXT_KEYS as $key) {
@@ -60,6 +68,9 @@ class SettingsController extends Controller
         $settings->set('site.assistant', (bool) ($data['assistant'] ?? false));
         $settings->set('site.social', array_intersect_key(array_filter((array) ($data['social'] ?? [])), SitePageController::SOCIAL_DEFAULTS));
         $settings->set('site.cookie', array_map(fn ($v) => strip_tags((string) $v), array_intersect_key(array_filter((array) ($data['cookie'] ?? [])), array_flip(self::COOKIE_TEXT_KEYS))));
+        if ($request->has('announcement')) {
+            app(\App\Modules\Site\Services\Announcement::class)->save((array) ($data['announcement'] ?? []));
+        }
         PageCache::flush();
         Audit::log('cms.settings.updated', context: ['data_nasterii' => (bool) ($data['contact_birthdate'] ?? false), 'en_redirect' => (bool) ($data['en_redirect'] ?? false)]);
 

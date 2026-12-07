@@ -55,6 +55,9 @@
         <p class="sv-powered">Powered by <a href="https://www.vitim.ro" rel="noopener">Vitim</a></p>
     </footer>
 </div>
+@if (! empty($announcement))
+    @include('site::partials.announcement')
+@endif
 @if (! empty($ctaBar))
     <nav class="sv-ctabar" aria-label="Contact rapid">
         @if ($ctaBar['phone'])<a class="sv-ctabar__call" href="tel:{{ preg_replace('/[^0-9+]/', '', $ctaBar['phone']) }}">Sună acum</a>@endif

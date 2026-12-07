@@ -94,6 +94,7 @@ class SiteView
             'preview' => $preview,
             // Bara „Sună / Programare online” de pe mobil (Site → Setări), doar dacă programarea online funcționează.
             'ctaBar' => $this->ctaBar($request),
+            'announcement' => $preview ? null : app(Announcement::class)->current($request ? '/'.trim($request->getPathInfo(), '/') : '/'),
             'assistant' => ! $preview && (bool) $this->settings->get('site.assistant', true),
             // Codurile de verificare Search Console / Bing (setate din Marketing → Google și AI), doar pe prima pagină.
             'verification' => ($request ? '/'.trim($request->getPathInfo(), '/') : '/') === '/' ? array_filter([

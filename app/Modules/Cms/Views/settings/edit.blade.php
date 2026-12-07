@@ -19,6 +19,18 @@
                 <p class="small muted">Decizie provizorie a clinicii (2026-10-25): versiunea /en generată de Odoo conținea majoritar text în română; până la o traducere reală, adresele /en duc la pagina în română.</p>
             </div>
         </x-panou.panel>
+        <x-panou.panel title="Anunț pe site (fereastră)">
+            <input type="hidden" name="announcement[active]" value="0">
+            <div class="form-grid">
+                <x-panou.field name="announcement[active]" id="announcement_active" type="checkbox" label="Afișează anunțul (o singură dată fiecărui vizitator)" :value="$announcement['active']" full />
+                <x-panou.field name="announcement[title]" id="announcement_title" label="Titlu" :value="$announcement['title']" full />
+                <x-panou.field name="announcement[text]" id="announcement_text" type="textarea" label="Text" :value="$announcement['text']" full />
+                <x-panou.field name="announcement[link]" id="announcement_link" label="Link (ex. /medicina-de-familie-sancraiu-de-mures)" :value="$announcement['link']" />
+                <x-panou.field name="announcement[button]" id="announcement_button" label="Textul butonului" :value="$announcement['button']" />
+                <x-panou.field name="announcement[until]" id="announcement_until" type="date" label="Afișat până la (inclusiv)" :value="$announcement['until']" hint="Gol = fără dată de sfârșit." />
+            </div>
+            <p class="small muted">Când anunțul este activ, fereastra moștenită de pe siteul vechi nu mai apare. Un anunț cu alt titlu sau text se arată din nou tuturor vizitatorilor.</p>
+        </x-panou.panel>
         <x-panou.panel title="Rețele sociale">
             <div class="form-grid">
                 @foreach ($social as $network => $url)

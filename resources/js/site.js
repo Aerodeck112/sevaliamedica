@@ -409,8 +409,50 @@ document.querySelectorAll('form[data-site-form]').forEach((form) => {
     update();
 });
 
+// ---------- Anunțul de pe site (Site → Setări site → Anunț), o singură dată pentru fiecare vizitator ----------
+const announce = document.getElementById('sv-announce');
+if (announce) {
+    const key = `sv-anunt:${announce.dataset.announcement}`;
+    let seen = false;
+    try { seen = localStorage.getItem(key) === '1'; } catch { /* stocare indisponibilă */ }
+    if (!seen) {
+        let previousFocus = null;
+        const close = () => {
+            announce.hidden = true;
+            document.body.classList.remove('sv-announce-open');
+            try { localStorage.setItem(key, '1'); } catch { /* stocare indisponibilă */ }
+            previousFocus?.focus?.();
+        };
+        const open = () => {
+            previousFocus = document.activeElement;
+            announce.hidden = false;
+            document.body.classList.add('sv-announce-open');
+            announce.querySelector('[data-announce-go], .sv-announce__later')?.focus();
+        };
+        announce.querySelectorAll('[data-announce-close]').forEach((el) => el.addEventListener('click', close));
+        announce.querySelector('[data-announce-go]')?.addEventListener('click', () => {
+            try { localStorage.setItem(key, '1'); } catch { /* stocare indisponibilă */ }
+        });
+        document.addEventListener('keydown', (e) => e.key === 'Escape' && !announce.hidden && close());
+        // Nu peste bannerul de cookie: apare la scurt timp după ce vizitatorul a ales.
+        const banner = document.getElementById('sv-cookie');
+        const later = () => setTimeout(open, 1200);
+        if (banner && !banner.hidden) {
+            const observer = new MutationObserver(() => {
+                if (!banner.hidden) return;
+                observer.disconnect();
+                later();
+            });
+            observer.observe(banner, { attributes: true, attributeFilter: ['hidden'] });
+        } else {
+            later();
+        }
+    }
+}
+
 // ---------- Fereastra de anunț (s_popup), afișată după întârzierea configurată în Odoo ----------
-document.querySelectorAll('.s_popup .modal[data-display="afterDelay"]').forEach((modal) => {
+// Când există anunțul de mai sus, fereastra moștenită nu mai apare (o singură fereastră pe vizită).
+document.querySelectorAll(announce ? '.sv-none' : '.s_popup .modal[data-display="afterDelay"]').forEach((modal) => {
     const key = `popup:${modal.closest('.s_popup')?.id || 'anunt'}`;
     let dismissed = false;
     try { dismissed = sessionStorage.getItem(key) === '1'; } catch { /* stocare indisponibilă */ }

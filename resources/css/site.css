@@ -548,3 +548,39 @@ body.sv-menu-open .sv-assist { display: none !important; }
         font-size: 0.8125rem;
     }
 }
+
+/* Anunțul de pe site (ex. o locație nouă). */
+.sv-announce { position: fixed; inset: 0; z-index: 1090; display: grid; place-items: center; padding: 1rem; }
+.sv-announce[hidden] { display: none; }
+.sv-announce__backdrop { position: absolute; inset: 0; background: rgb(6 40 42 / 0.55); }
+.sv-announce__box {
+    position: relative; width: min(100%, 30rem); padding: 2rem 1.75rem 1.5rem; border-radius: 1rem; background: #fff;
+    box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.4); text-align: center; color: #0e3b3d;
+    animation: sv-announce-in 0.35s ease-out;
+}
+@keyframes sv-announce-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sv-announce__box { animation: none; } }
+.sv-announce__close {
+    position: absolute; top: 0.5rem; right: 0.6rem; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%;
+    background: transparent; font-size: 1.6rem; line-height: 1; color: #33585a; cursor: pointer;
+}
+.sv-announce__close:hover, .sv-announce__close:focus-visible { background: #e8f4f4; }
+.sv-announce__badge {
+    display: inline-block; margin: 0 0 0.75rem; padding: 0.2rem 0.75rem; border-radius: 999px; background: #00c4c4; color: #053a3c;
+    font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.sv-announce__title { margin: 0 0 0.75rem; font-size: 1.5rem; line-height: 1.25; color: #006f75; }
+.sv-announce__text { margin: 0 0 1.25rem; font-size: 1.0625rem; line-height: 1.5; }
+.sv-announce__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+.sv-announce__btn {
+    display: inline-block; padding: 0.8rem 1.5rem; border-radius: 0.5rem; background: #006f75; color: #fff; font-weight: 700; text-decoration: none;
+}
+.sv-announce__btn:hover, .sv-announce__btn:focus-visible { background: #00585d; color: #fff; }
+.sv-announce__later { padding: 0.8rem 1.1rem; border: 1px solid #b9d6d7; border-radius: 0.5rem; background: #fff; color: #0e3b3d; cursor: pointer; }
+
+
+/* Eticheta „nou” (locația Sâncraiu de Mureș în meniu, pe /locatii și pe pagina locației). */
+.sv-new-badge {
+    display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; background: #00c4c4; color: #053a3c;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; vertical-align: middle;
+}
