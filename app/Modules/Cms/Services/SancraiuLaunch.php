@@ -28,7 +28,7 @@ final class SancraiuLaunch
 
     public const ADDRESS = 'str. Principală nr. 98';
 
-    public const MAP_QUERY = 'Strada Principală 98, Sâncraiu de Mureș';
+    public const MAP_QUERY = 'Strada Principală 98, 547525 Sâncraiu de Mureș, județul Mureș, România';
 
     public const PHONE = '0759 023 105';
 

@@ -3,6 +3,18 @@
 Formatul: o secțiune `## [versiune] — dată` pentru fiecare release. Textul secțiunii este inclus în pachetul de
 actualizare și afișat administratorului înainte de instalare.
 
+## [0.9.13] — 2026-12-07
+
+Se poate instala direct peste 0.9.1 – 0.9.12 (semnat cu cheia `3579dcd25cf84891`).
+
+- Harta Sâncraiu de Mureș: căutarea pe hartă folosește adresa completă (str. Principală 98, cod poștal 547525).
+  Toate hărțile locațiilor de pe site (pagina locației, `/locatii`, subsolul) urmează acum câmpul „Adresă pentru
+  hartă” din Administrare → Locații: dacă Google tot nu fixează punctul corect, se pot lipi acolo coordonatele exacte
+  copiate din Google Maps (clic dreapta pe punct) și toate hărțile se actualizează imediat.
+- Subsol: locațiile apar ca grilă ordonată de carduri (specialități, adresă, hartă mică) — 2 × 2 pe calculator, una
+  sub alta pe telefon — inclusiv Sâncraiu de Mureș.
+- Subsol: „POWERED BY VITIM”, cu legătură către www.vitim.ro.
+
 ## [0.9.12] — 2026-12-07
 
 Se poate instala direct peste 0.9.1 – 0.9.11. **Semnat cu cheia nouă `3579dcd25cf84891`**: dacă siteul nu are încă

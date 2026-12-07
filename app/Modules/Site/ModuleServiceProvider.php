@@ -43,6 +43,11 @@ class ModuleServiceProvider extends BaseProvider
     {
         $router = $this->app['router'];
         $router->middlewareGroup('site', [SecurityHeaders::class, SubstituteBindings::class]);
+        // Adresele, telefoanele, programul și hărțile locațiilor apar pe site: o locație salvată golește cache-ul paginilor.
+        \App\Modules\Clinic\Models\Location::saved(function () {
+            \App\Modules\Site\Services\PageCache::flush();
+            \App\Modules\Site\Services\LocationMaps::forget();
+        });
         $this->loadViewsFrom(__DIR__.'/Views', 'site');
 
         if ($this->app->routesAreCached()) {

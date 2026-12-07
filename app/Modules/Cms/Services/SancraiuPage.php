@@ -21,7 +21,7 @@ final class SancraiuPage
 
     public const ADDRESS = 'str. Principală nr. 98';
 
-    public const MAP_QUERY = 'Strada Principală 98, Sâncraiu de Mureș';
+    public const MAP_QUERY = 'Strada Principală 98, 547525 Sâncraiu de Mureș, județul Mureș, România';
 
     public const PHONE = '0759 023 105';
 
@@ -127,10 +127,10 @@ final class SancraiuPage
                 .'<p><i class="fa fa-phone fa-fw me-2"></i>'.$tel(self::PHONE).'<br><i class="fa fa-phone fa-fw me-2"></i>'.$tel(self::PHONE_2).'</p>'
                 .'<p><i class="fa fa-envelope fa-fw me-2"></i><a href="mailto:'.self::EMAIL.'">'.self::EMAIL.'</a></p>'
                 .'<p><strong>Program:</strong> luni – vineri, <a href="#program">vezi programul detaliat</a>.</p>'
-                .'<p><a href="https://maps.google.com/maps?q='.rawurlencode(self::MAP_QUERY).'" target="_blank" rel="noopener">Deschide în Google Maps</a> · <a href="/locatii">Toate locațiile Sevalia</a></p>'
+                .'<p><a data-location="sancraiu-de-mures" href="https://maps.google.com/maps?q='.rawurlencode(self::MAP_QUERY).'" target="_blank" rel="noopener">Deschide în Google Maps</a> · <a href="/locatii">Toate locațiile Sevalia</a></p>'
                 .'</div>'
                 .'<div class="col-lg-7 pb24 o_colored_level"><section class="s_map" data-map-address="'.self::MAP_QUERY.'" data-map-zoom="16" style="min-height: 320px;">'
-                .'<div class="map_container o_not_editable" style="height: 320px;"><iframe class="s_map_embedded o_not_editable" src="'.$map.'" width="100%" height="320" frameborder="0" scrolling="no" aria-label="Hartă" loading="lazy" title="Hartă – Sevalia Sâncraiu de Mureș"></iframe></div>'
+                .'<div class="map_container o_not_editable" style="height: 320px;"><iframe class="s_map_embedded o_not_editable" data-location="sancraiu-de-mures" src="'.$map.'" width="100%" height="320" frameborder="0" scrolling="no" aria-label="Hartă" loading="lazy" title="Hartă – Sevalia Sâncraiu de Mureș"></iframe></div>'
                 .'</section></div></div></div></section>'),
             self::block('Întrebări frecvente', self::section(
                 '<h2>Întrebări frecvente</h2>'
