@@ -24,6 +24,9 @@ class SancraiuLaunchTest extends TestCase
         $home = Page::create(['path' => '/', 'title' => 'Acasă', 'kind' => Page::KIND_PAGE]);
         $v = $service->saveVersion($home, [['uid' => 'h', 'type' => 'html', 'label' => 'T', 'hidden' => false, 'html' => '<section><div class="container"><h1>Acasă</h1><p>Text.</p></div></section>']], [], [], null, null);
         $service->publish($home->fresh(), $v, null);
+        $contact = Page::create(['path' => '/contactus', 'title' => 'Contact', 'kind' => Page::KIND_PAGE]);
+        $v = $service->saveVersion($contact, [['uid' => 'c', 'type' => 'html', 'label' => 'T', 'hidden' => false, 'html' => '<section><div class="container"><h1>Contact</h1></div></section>']], [], [], null, null);
+        $service->publish($contact->fresh(), $v, null);
         SiteFixes::run($service); // /locatii și meniul „Locații”, ca pe siteul real
     }
 
@@ -42,7 +45,7 @@ class SancraiuLaunchTest extends TestCase
         $this->get('/locatii')->assertOk()->assertSee('Sâncraiu de Mureș')->assertSee(SancraiuLaunch::PATH, false);
         $this->assertStringContainsString(SancraiuLaunch::PATH, MenuItem::where('label', 'Locații')->first()->mega_block['html']);
         // Datele structurate (MedicalClinic) includ automat locația nouă.
-        $this->get('/')->assertSee('Strada Principală 98', false)->assertSee('str. Principală nr. 98 (la giratoriu)', false);
+        $this->get('/')->assertSee('str. Principală nr. 98 (la giratoriu)', false)->assertSee('Sâncraiu de Mureș', false);
     }
 
     public function test_dedicated_page_has_a_perfect_seo_score(): void

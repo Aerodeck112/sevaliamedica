@@ -3,6 +3,22 @@
 Formatul: o secțiune `## [versiune] — dată` pentru fiecare release. Textul secțiunii este inclus în pachetul de
 actualizare și afișat administratorului înainte de instalare.
 
+## [0.9.11] — 2026-12-07
+
+Se poate instala direct peste 0.9.1 – 0.9.10.
+
+- **Locație nouă: Sevalia Sâncraiu de Mureș** (deschidere 8 decembrie 2026), str. Principală nr. 98, la giratoriu,
+  tel. 0759 023 105 / 0365 403 001, giratoriu@sevalia.ro — medicină de familie și psihologie:
+  - pagina dedicată `/medicina-de-familie-sancraiu-de-mures` (scor SEO 100: titlu, descriere, H1, text, hartă,
+    întrebări frecvente);
+  - locația în Administrare → Locații (și în datele structurate pentru Google), specialitățile „Medicină de familie”
+    și „Psihologie”;
+  - cardul de pe `/locatii` și coloana „Sâncraiu de Mureș — nou” în meniul „Locații”.
+- **Anunț pe site** (fereastră „Am deschis în Sâncraiu de Mureș!”), o singură dată fiecărui vizitator, după alegerea
+  privind cookie-urile, până la 28.02.2027. Se modifică sau se oprește din Site → Setări site → „Anunț pe site”;
+  când e activ, fereastra moștenită de pe siteul vechi nu mai apare.
+- Textele pentru Google Business: `docs/marketing/GOOGLE-BUSINESS-SANCRAIU.md`.
+
 ## [0.9.10] — 2026-11-21
 
 Se poate instala direct peste 0.9.1 – 0.9.9.
