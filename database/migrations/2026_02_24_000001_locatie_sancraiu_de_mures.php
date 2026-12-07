@@ -15,7 +15,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        foreach ([SancraiuLaunch::class => 'app/Modules/Cms/Services/SancraiuLaunch.php', Announcement::class => 'app/Modules/Site/Services/Announcement.php'] as $class => $file) {
+        foreach ([\App\Modules\Cms\Services\SancraiuPage::class => 'app/Modules/Cms/Services/SancraiuPage.php', SancraiuLaunch::class => 'app/Modules/Cms/Services/SancraiuLaunch.php', Announcement::class => 'app/Modules/Site/Services/Announcement.php'] as $class => $file) {
             if (! class_exists($class)) {
                 require_once __DIR__.'/../../'.$file;
             }

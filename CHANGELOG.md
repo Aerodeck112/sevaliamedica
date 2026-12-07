@@ -3,6 +3,21 @@
 Formatul: o secțiune `## [versiune] — dată` pentru fiecare release. Textul secțiunii este inclus în pachetul de
 actualizare și afișat administratorului înainte de instalare.
 
+## [0.9.12] — 2026-12-07
+
+Se poate instala direct peste 0.9.1 – 0.9.11. **Semnat cu cheia nouă `3579dcd25cf84891`**: dacă siteul nu are încă
+0.9.11, urcați întâi fișierul `3579dcd25cf84891.pub` în `sevalia/releases/<versiunea activă>/config/update-keys/`.
+
+- Sâncraiu de Mureș — textele și programul confirmate de clinică:
+  - titlul paginii „Medicină de familie & Consiliere Psihologică în Sâncraiu de Mureș”; „pe strada Principală nr. 98,
+    la giratoriu”; „din Sâncraiu de Mureș și Nazna”; „aceeași grijă cu care v-am obișnuit la Sevalia”; textul nou
+    al secțiunii Medicină de familie (cu cardiologie pediatrică în lista specialităților din Târgu Mureș);
+  - secțiunea „Program de funcționare”: dr. Tovissi Gabriela — medic de familie (cabinet și teren) și psiholog
+    Godan Ioana, pe zile; întrebarea frecventă despre program;
+  - programul locației în Administrare → Locații și în datele pentru Google; cardul de pe `/locatii` trimite la
+    programul detaliat.
+- Pagina editată între timp din CMS nu se suprascrie; doar versiunea generată automat în 0.9.11 se actualizează.
+
 ## [0.9.11] — 2026-12-07
 
 Se poate instala direct peste 0.9.1 – 0.9.10.

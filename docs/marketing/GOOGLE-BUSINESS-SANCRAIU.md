@@ -16,13 +16,22 @@ Texte pentru Google Business Profile (business.google.com → „Adaugă o aface
 | Site | https://sevalia.ro/medicina-de-familie-sancraiu-de-mures |
 | E-mail (unde se cere) | giratoriu@sevalia.ro |
 | Data deschiderii | 8 decembrie 2026 |
-| Program | *de completat când e stabilit — Google afișează „Închis” fără program* |
+| Program (ore „împărțite” în Google) | Luni 08:30–13:30 și 14:00–21:00 · Marți 08:30–14:30 și 15:00–21:00 · Miercuri 08:30–14:30 și 15:00–21:00 · Joi 08:30–12:30 și 13:00–20:00 · Vineri 08:30–14:30 și 15:00–19:00 · Sâmbătă–duminică închis |
+
+## Programul pe persoane (pentru postări și pentru recepție)
+
+- **Dr. Tovissi Gabriela — medic de familie** (cabinet / teren): luni 08:30–13:30 / 13:30–14:30; marți 15:00–21:00 /
+  14:00–15:00; miercuri 08:30–14:30 / 07:30–08:30; joi 13:00–20:00 / 12:00–13:00; vineri 08:30–14:30 / 07:30–08:30.
+- **Psiholog Godan Ioana**: luni 14:00–21:00; marți 08:30–14:30; miercuri 15:00–21:00; joi 08:30–12:30;
+  vineri 15:00–19:00.
+
+Programul din Google este programul cabinetului (orele în care e cineva la cabinet), nu cel de teren.
 
 ## Descrierea (max. 750 de caractere; Google nu permite linkuri, prețuri sau oferte în descriere)
 
-> Sevalia Medica și-a deschis porțile în Sâncraiu de Mureș, chiar la giratoriu, pe strada Principală nr. 98.
-> Cabinetul nostru oferă medicină de familie pentru copii și adulți și consultații de psihologie, într-un spațiu nou,
-> primitor și ușor de găsit pentru locuitorii din Sâncraiu de Mureș, Nazna și împrejurimi.
+> Sevalia Medica și-a deschis porțile în Sâncraiu de Mureș, pe strada Principală nr. 98, la giratoriu. Cabinetul
+> nostru oferă medicină de familie pentru copii și adulți și consiliere psihologică, într-un spațiu nou, primitor și
+> ușor de găsit pentru locuitorii din Sâncraiu de Mureș și Nazna.
 > La Sevalia, pacientul este în centrul tuturor demersurilor noastre: avem timp pentru întrebări, explicăm clar și vă
 > îndrumăm către medicul specialist potrivit atunci când este nevoie. Pentru specialități precum reumatologie,
 > reabilitare medicală, medicină internă, pediatrie, neurologie sau psihiatrie, vă așteptăm și în locațiile Sevalia
@@ -37,8 +46,8 @@ Texte pentru Google Business Profile (business.google.com → „Adaugă o aface
 
 ## Prima postare în Google (tip „Noutăți”, buton „Sunați”)
 
-> Sevalia Medica s-a deschis în Sâncraiu de Mureș! De pe 8 decembrie vă așteptăm la giratoriu, pe strada Principală
-> nr. 98, cu medicină de familie și psihologie. Programări la 0759 023 105 sau la giratoriu@sevalia.ro.
+> Sevalia Medica s-a deschis în Sâncraiu de Mureș! De pe 8 decembrie vă așteptăm pe strada Principală nr. 98, la
+> giratoriu, cu medicină de familie (dr. Tovissi Gabriela) și consiliere psihologică (psiholog Godan Ioana). Programări la 0759 023 105 sau la giratoriu@sevalia.ro.
 
 ## Atribute recomandate (doar cele adevărate)
 
