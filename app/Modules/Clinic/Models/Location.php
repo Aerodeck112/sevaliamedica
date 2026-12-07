@@ -13,7 +13,7 @@ class Location extends Model
 
     protected function casts(): array
     {
-        return ['opening_hours' => 'array', 'is_active' => 'boolean'];
+        return ['opening_hours' => 'array', 'is_active' => 'boolean', 'latitude' => 'float', 'longitude' => 'float'];
     }
 
     public function rooms(): HasMany
@@ -29,6 +29,17 @@ class Location extends Model
     public function staff(): BelongsToMany
     {
         return $this->belongsToMany(StaffMember::class);
+    }
+
+    /** Specialitățile oferite în această locație (afișate pe site, harta județului). */
+    public function specialties(): BelongsToMany
+    {
+        return $this->belongsToMany(Specialty::class)->orderBy('sort')->orderBy('name');
+    }
+
+    public function hasCoordinates(): bool
+    {
+        return $this->latitude !== null && $this->longitude !== null;
     }
 
     public function scopeActive(Builder $query): Builder

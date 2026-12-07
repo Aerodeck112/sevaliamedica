@@ -41,6 +41,7 @@ class SpecialtyController extends ResourceController
         return [
             Field::make('name', 'Denumire')->rules('required|string|max:120')->list()->searchable(),
             Field::make('cas_code', 'Cod specialitate CNAS')->rules('nullable|string|max:20')->list()->hint('Din nomenclatorul oficial; lăsați gol dacă nu este confirmat.'),
+            Field::make('site_path', 'Pagina specialității pe site')->rules(['nullable', 'string', 'max:190', 'regex:~^/[^\s]*$~'])->hint('Ex. /reumatologie'),
             Field::make('sort', 'Ordine', 'number')->rules('nullable|integer|min:0|max:999'),
             Field::make('is_active', 'Activă', 'checkbox')->list(),
             Field::make('description', 'Descriere internă', 'textarea')->rules('nullable|string|max:2000'),

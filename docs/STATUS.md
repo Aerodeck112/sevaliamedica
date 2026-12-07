@@ -153,3 +153,14 @@ Confirmate de clinică la 2026-10-25 (PHP 8.3+, SSH/Terminal, Composer, cron); *
 | E-mail către clinică la fiecare solicitare (CRM și „Mesaje din site”), fără mesajul liber și data nașterii; adrese configurabile | ✅ | ✅ (teste: conținut, destinatari, gol = oprit, fallback) | ❌ | ❌ | livrarea reală depinde de SMTP/sendmail pe hosting |
 | Funcții panou pe etape (meniu și carduri ascunse; etapa 1 mereu activă; audit la schimbare) | ✅ | ✅ (teste + capturi `docs/capturi/etapa-panou-simplu`) | ❌ | — | — |
 
+## Sevalia Hub: județul Mureș (0.10.0)
+
+- Implementat: `/zona-mures` (hartă interactivă, căutarea localității), 102 pagini de municipii, orașe și comune,
+  `/specialitati`, secțiunile de pe prima pagină (hartă, Facebook), linkuri în meniul „Locații” și în subsol,
+  coordonatele și specialitățile locațiilor editabile în Administrare → Locații. Detalii: `docs/HUB.md`.
+- **Neconfirmat**: coordonatele exacte pentru Maurer (numărul străzii) și Band (str. Păcii 19) — aproximative, de
+  corectat din panou.
+- **Neverificat din mediul de dezvoltare**: afișarea postărilor Facebook — Facebook cere autentificare pentru
+  traficul din centre de date; de verificat pe siteul public după instalare.
+- Distanțele sunt în linie dreaptă și sunt afișate ca atare.
+

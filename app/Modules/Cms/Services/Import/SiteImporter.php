@@ -2,17 +2,23 @@
 
 namespace App\Modules\Cms\Services\Import;
 
-use App\Modules\Clinic\Models\StaffMember;
+use App\Core\Settings\Settings;
 use App\Modules\Cms\Models\Media;
 use App\Modules\Cms\Models\MenuItem;
 use App\Modules\Cms\Models\Page;
 use App\Modules\Cms\Models\Redirect;
 use App\Modules\Cms\Models\SectionTemplate;
 use App\Modules\Cms\Services\Blocks\Slots;
+use App\Modules\Cms\Services\FooterChanges;
+use App\Modules\Cms\Services\FooterLocations;
 use App\Modules\Cms\Services\Html\Dom;
+use App\Modules\Cms\Services\Html\InlinePurifier;
 use App\Modules\Cms\Services\Html\StructureSanitizer;
+use App\Modules\Cms\Services\HubLaunch;
 use App\Modules\Cms\Services\MediaLibrary;
 use App\Modules\Cms\Services\PageService;
+use App\Modules\Cms\Services\SancraiuLaunch;
+use App\Modules\Cms\Services\SiteFixes;
 use Carbon\Carbon;
 use DOMElement;
 use DOMXPath;
@@ -113,10 +119,11 @@ class SiteImporter
         $this->linkStaffPhotos();
         $this->seedRedirects();
         // Auditul din 2026-11 (H1, corecturi, titluri, pagini lipsă, locații, meniu) — și la o instalare nouă.
-        $this->report['audit_2026_11'] = \App\Modules\Cms\Services\SiteFixes::run(app(\App\Modules\Cms\Services\PageService::class));
-        $this->report['locatie_sancraiu'] = \App\Modules\Cms\Services\SancraiuLaunch::run(app(\App\Modules\Cms\Services\PageService::class));
-        if (($logo = $this->mediaFor('/web/image/website/1/logo/sevalia.ro?unique=b2c6804')) && ! app(\App\Core\Settings\Settings::class)->get('site.logo_media_id')) {
-            app(\App\Core\Settings\Settings::class)->set('site.logo_media_id', $logo->id);
+        $this->report['audit_2026_11'] = SiteFixes::run(app(PageService::class));
+        $this->report['locatie_sancraiu'] = SancraiuLaunch::run(app(PageService::class));
+        $this->report['sevalia_hub'] = HubLaunch::run(app(PageService::class));
+        if (($logo = $this->mediaFor('/web/image/website/1/logo/sevalia.ro?unique=b2c6804')) && ! app(Settings::class)->get('site.logo_media_id')) {
+            app(Settings::class)->set('site.logo_media_id', $logo->id);
         }
         $this->report['imagini_lipsa'] = array_values(array_unique($this->report['imagini_lipsa']));
 
@@ -458,7 +465,7 @@ class SiteImporter
                 StructureSanitizer::clean($r);
                 $this->rewriteMedia($r);
                 $blocks[] = ['uid' => 'b'.substr(sha1($path.'|r'.$i++), 0, 10), 'type' => 'rich', 'label' => 'Text articol', 'snippet' => null, 'hidden' => false,
-                    'html' => \App\Modules\Cms\Services\Html\InlinePurifier::rich(Dom::inner($r))];
+                    'html' => InlinePurifier::rich(Dom::inner($r))];
                 $buffer = '';
             };
             foreach ($content->childNodes as $child) {
@@ -589,8 +596,8 @@ class SiteImporter
         foreach ($blocks as &$block) {
             $block['html'] = preg_replace('~<p([^>]*)>Politica de cookie</p>~u', '<p$1><a href="#setari-cookie" data-cookie-settings="1">Politica de cookie</a></p>', $block['html']);
             // Decizia clinicii (2026-10-28): copyright 2026 și harta pentru Band.
-            $block['html'] = \App\Modules\Cms\Services\FooterChanges::apply($block['html']);
-            $block['html'] = \App\Modules\Cms\Services\FooterLocations::apply($block['html']);
+            $block['html'] = FooterChanges::apply($block['html']);
+            $block['html'] = FooterLocations::apply($block['html']);
         }
         unset($block);
         $this->store(Page::FOOTER_PATH, Page::KIND_GLOBAL, 'Subsol (toate paginile)', $blocks, [], []);

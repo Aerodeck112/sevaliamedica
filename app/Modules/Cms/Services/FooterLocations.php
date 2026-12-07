@@ -19,6 +19,11 @@ final class FooterLocations
 {
     public const MARKER = 'sv-footer-locs';
 
+    public const HEADING = '<p class="sv-footer-locs__heading">Locațiile Sevalia</p>';
+
+    /** Linkul spre harta județului (Sevalia Hub). */
+    public const MORE = '<p class="sv-footer-locs__more"><a href="/zona-mures">Harta județului Mureș: toate localitățile →</a></p>';
+
     /** Titlu (ca în subsolul original), adresa afișată, căutarea pe hartă, linkul, locația (pentru LocationMaps). */
     public const LOCATIONS = [
         ['REUMATOLOGIE | REABILITARE MEDICALĂ | MEDICINĂ INTERNĂ', 'str. Constandin Hagi Stoian nr. 3C, Târgu Mureș (cartier Unirii)', 'Str. Constandin Hagi Stoian, nr. 3, Târgu Mureș', '/locatii#unirii', 'cartier-unirii'],
@@ -39,7 +44,7 @@ final class FooterLocations
                 .'</div>';
         }
 
-        return '<div class="'.self::MARKER.'"><p class="sv-footer-locs__heading">Locațiile Sevalia</p><div class="sv-footer-locs__grid">'.$cards.'</div></div>';
+        return '<div class="'.self::MARKER.'">'.self::HEADING.self::MORE.'<div class="sv-footer-locs__grid">'.$cards.'</div></div>';
     }
 
     /** Înlocuiește conținutul coloanei cu hărți din subsol cu grila de carduri. */

@@ -46,6 +46,7 @@ function loadScript(src) {
 
 function applyChoice(config, choice) {
     const granted = { statistici: !!choice.s, marketing: !!choice.m };
+    document.dispatchEvent(new CustomEvent('sv:consent', { detail: granted }));
     if (typeof window.gtag === 'function') {
         window.gtag('consent', 'update', {
             analytics_storage: granted.statistici ? 'granted' : 'denied',

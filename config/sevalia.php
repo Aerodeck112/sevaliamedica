@@ -33,7 +33,9 @@ return [
 
     // Surse externe permise de Content-Security-Policy. Se adaugă numai servicii confirmate.
     'csp' => [
-        'frame_src' => ['https://www.google.com', 'https://maps.google.com', 'https://www.youtube-nocookie.com', 'https://www.youtube.com'],
+        'frame_src' => ['https://www.google.com', 'https://maps.google.com', 'https://www.youtube-nocookie.com', 'https://www.youtube.com',
+            // Postările paginii de Facebook (secțiunea de pe prima pagină; se încarcă doar după consimțământ).
+            'https://www.facebook.com'],
         'img_src' => [],
         'connect_src' => [],
     ],

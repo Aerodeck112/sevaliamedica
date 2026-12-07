@@ -5,6 +5,7 @@ namespace App\Modules\Cms\Services;
 use App\Modules\Cms\Models\MenuItem;
 use App\Modules\Cms\Models\Page;
 use App\Modules\Cms\Models\Redirect;
+use App\Modules\Site\Services\Hub\MuresArea;
 
 /**
  * Semnalează linkurile interne care duc la pagini inexistente (ex. /neurologie, /dry-needling), în conținut și meniuri,
@@ -73,8 +74,12 @@ class LinkChecker
                 return true;
             }
         }
-        if (in_array($path, ['/sitemap.xml', '/robots.txt', '/favicon.ico'], true)) {
+        if (in_array($path, ['/sitemap.xml', '/robots.txt', '/favicon.ico', '/zona-mures', '/specialitati', '/programare-online'], true)) {
             return true;
+        }
+        // Paginile hub-ului (câte una pentru fiecare municipiu, oraș și comună din județul Mureș).
+        if (preg_match('~^/zona-mures/([a-z0-9-]+)$~', $path, $m) && class_exists(MuresArea::class)) {
+            return app(MuresArea::class)->uat($m[1]) !== null;
         }
         $this->known ??= [
             ...Page::published()->whereIn('kind', [Page::KIND_PAGE, Page::KIND_ARTICLE])->pluck('path')->all(),

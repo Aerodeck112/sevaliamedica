@@ -26,7 +26,7 @@ class SiteView
         $settings = (array) ($version->settings ?? []);
         // Schițele anatomice se adaugă peste conținut; JSON-LD și descrierea se calculează din conținutul original.
         $content = $rendered['main'];
-        $rendered['main'] = LocationMaps::fix(A11y::fix(SiteIcons::fix($this->anatomy->decorate($rendered['main'], $page->path))));
+        $rendered['main'] = Hub\Widgets::expand(LocationMaps::fix(A11y::fix(SiteIcons::fix($this->anatomy->decorate($rendered['main'], $page->path)))));
         if ($page->path === '/') {
             $rendered['main'] = $this->anatomy->withBodyMap($rendered['main']);
         }
@@ -149,7 +149,7 @@ class SiteView
                     'areaServed' => [['@type' => 'City', 'name' => 'Târgu Mureș'], ['@type' => 'AdministrativeArea', 'name' => 'Județul Mureș']],
                     'url' => $base.$page->path,
                     // Fără descriere scrisă în CMS, se folosește începutul textului paginii (nimic inventat).
-            'description' => ($seo['description'] ?? null) ?: self::excerpt($html),
+                    'description' => ($seo['description'] ?? null) ?: self::excerpt($html),
                     'provider' => array_filter([
                         '@type' => 'MedicalClinic',
                         'name' => 'Sevalia Medica',
@@ -239,7 +239,7 @@ class SiteView
         $cut = mb_substr($text, 0, $max - 1);
         $space = mb_strrpos($cut, ' ');
 
-        return rtrim(mb_substr($cut, 0, $space ?: $max - 1), " ,;:–-").'…';
+        return rtrim(mb_substr($cut, 0, $space ?: $max - 1), ' ,;:–-').'…';
     }
 
     /** Imaginea de distribuire implicită: imaginea principală a paginii (preîncărcată) sau prima din conținut. */

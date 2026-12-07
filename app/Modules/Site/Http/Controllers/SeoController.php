@@ -6,6 +6,7 @@ use App\Core\Contracts\PublicBooking;
 use App\Core\Settings\Settings;
 use App\Http\Controllers\Controller;
 use App\Modules\Cms\Models\Page;
+use App\Modules\Site\Services\Hub\MuresArea;
 use Illuminate\Http\Response;
 
 class SeoController extends Controller
@@ -60,6 +61,16 @@ class SeoController extends Controller
         $xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
         foreach ($pages as $page) {
             $xml[] = '  <url><loc>'.e($base.($page->path === '/' ? '/' : $page->path)).'</loc><lastmod>'.$page->updated_at?->toDateString().'</lastmod></url>';
+        }
+        // Sevalia Hub: harta județului, specialitățile și câte o pagină pentru fiecare municipiu, oraș și comună.
+        $area = app(MuresArea::class);
+        if ($area->network() !== []) {
+            foreach (['/zona-mures', '/specialitati'] as $path) {
+                $xml[] = '  <url><loc>'.e($base.$path).'</loc></url>';
+            }
+            foreach ($area->uats() as $uat) {
+                $xml[] = '  <url><loc>'.e($base.'/zona-mures/'.$uat['slug']).'</loc></url>';
+            }
         }
         if (app(PublicBooking::class)->available()) {
             $xml[] = '  <url><loc>'.e($base.'/programare-online').'</loc></url>';

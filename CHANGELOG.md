@@ -3,6 +3,26 @@
 Formatul: o secțiune `## [versiune] — dată` pentru fiecare release. Textul secțiunii este inclus în pachetul de
 actualizare și afișat administratorului înainte de instalare.
 
+## [0.10.0] — 2026-12-07
+
+Se poate instala direct peste 0.9.1 – 0.9.14 (semnat cu cheia `3579dcd25cf84891`).
+
+**Sevalia Hub — rețeaua Sevalia din județul Mureș.** Paginile existente rămân neschimbate; se adaugă:
+
+- `/zona-mures`: harta interactivă a județului Mureș cu toate comunele și pinii celor patru locații Sevalia;
+  căutarea localității („În ce localitate locuiți?”) arată cea mai apropiată locație, distanțele și unde găsiți
+  medicina de familie; butoane „Zona locațiilor Sevalia” / „Tot județul”.
+- O pagină pentru fiecare dintre cele 102 municipii, orașe și comune (`/zona-mures/panet`, `/zona-mures/reghin` …):
+  satele cu cod poștal, distanța până la fiecare locație, specialiștii cei mai apropiați, localitățile vecine.
+  Toate au scor SEO 100 în analiza internă și sunt în `sitemap.xml`.
+- `/specialitati`: toate specialitățile Sevalia și locațiile în care se fac.
+- Prima pagină: secțiunile „Sevalia, aproape de dumneavoastră în tot județul Mureș” (harta) și „Sevalia pe Facebook”
+  (postările paginii Sevalia Medica, încărcate doar după acordul vizitatorului pentru cookie-uri).
+- Meniul „Locații” și subsolul: link spre harta județului.
+- Administrare → Locații: latitudine, longitudine, specialitățile din locație, pagina și rezumatul locației.
+  Administrare → Specialități: pagina specialității.
+- Imagine de distribuire (Facebook, WhatsApp) pentru paginile noi.
+
 ## [0.9.14] — 2026-12-07
 
 Se poate instala direct peste 0.9.1 – 0.9.13 (semnat cu cheia `3579dcd25cf84891`).

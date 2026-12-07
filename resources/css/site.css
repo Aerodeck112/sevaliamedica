@@ -667,3 +667,122 @@ body.sv-menu-open .sv-assist { display: none !important; }
 .sv-schedule { margin-bottom: 0; }
 .sv-schedule th, .sv-schedule td { padding: 0.45rem 0.5rem; white-space: nowrap; }
 .sv-schedule tbody th { font-weight: 600; }
+
+/* ---------- Sevalia Hub: județul Mureș, localitățile, specialitățile ---------- */
+.sv-hub { color: #0e3b3d; }
+.sv-hub__hero { background: linear-gradient(135deg, #f2fafa 0%, #d9eeee 100%); padding: 3rem 0 2.25rem; }
+.sv-hub__eyebrow { text-transform: uppercase; letter-spacing: .12em; font-weight: 700; font-size: .8rem; color: #006f75; margin-bottom: .5rem; }
+.sv-hub h1 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.15; margin-bottom: 1rem; color: #0e3b3d; }
+.sv-hub h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); margin-bottom: 1rem; color: #0e3b3d; }
+.sv-hub__lead { font-size: 1.12rem; max-width: 52rem; line-height: 1.6; }
+.sv-hub__crumbs { font-size: .9rem; margin-bottom: 1rem; color: #607d8b; }
+.sv-hub__crumbs a { color: #006f75; }
+.sv-hub__section { padding: 2.75rem 0; }
+.sv-hub__section--alt { background: #f2fafa; }
+.sv-hub__section--cta { background: #0e3b3d; color: #fff; text-align: center; }
+.sv-hub__section--cta h2 { color: #fff; }
+.sv-hub__btn { display: inline-block; background: #006f75; color: #fff !important; padding: .7rem 1.3rem; border-radius: 999px; font-weight: 700; text-decoration: none; margin: .25rem .5rem .25rem 0; }
+.sv-hub__btn:hover, .sv-hub__btn:focus-visible { background: #007878; }
+.sv-hub__btn--ghost { background: transparent; color: #006f75 !important; border: 2px solid #006f75; }
+.sv-hub__section--cta .sv-hub__btn { background: #00c4c4; color: #0e3b3d !important; margin-left: .5rem; }
+.sv-hub__cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.sv-hub__cards--wide { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.sv-hub__card { background: #fff; border: 1px solid #d9eeee; border-radius: 16px; padding: 1.25rem 1.35rem; box-shadow: 0 6px 18px rgba(14, 59, 61, .06); }
+.sv-hub__card h3, .sv-hub__card .h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+.sv-hub__card a { color: #006f75; }
+.sv-hub__addr { display: block; color: #607d8b; font-size: .92rem; font-weight: 400; }
+.sv-hub__tags { list-style: none; padding: 0; margin: .6rem 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.sv-hub__tags li { background: #d9eeee; border-radius: 999px; padding: .15rem .65rem; font-size: .85rem; }
+.sv-hub__tel { font-weight: 700; }
+.sv-hub__more { margin-top: 1.5rem; }
+.sv-hub__group { font-size: 1.1rem; margin: 1.5rem 0 .75rem; color: #006f75; }
+.sv-hub__uats { list-style: none; padding: 0; columns: 3 15rem; column-gap: 2rem; }
+.sv-hub__uats li { break-inside: avoid; padding: .3rem 0; border-bottom: 1px dashed #d9eeee; }
+.sv-hub__uats a { color: #006f75; font-weight: 600; }
+.sv-hub__uats--inline { columns: auto; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.sv-hub__uats--inline li { border: 0; }
+.sv-hub__near { display: block; font-size: .82rem; color: #607d8b; }
+.sv-hub__table-wrap { overflow-x: auto; }
+.sv-hub__table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+.sv-hub__table th, .sv-hub__table td { padding: .7rem .8rem; border-bottom: 1px solid #d9eeee; text-align: left; vertical-align: top; }
+.sv-hub__table thead th { background: #0e3b3d; color: #fff; font-weight: 600; font-size: .9rem; }
+.sv-hub__table tbody th { font-weight: 600; }
+.sv-hub__table tbody tr:target { background: #fff7d6; }
+.sv-hub__table--compact th, .sv-hub__table--compact td { padding: .45rem .7rem; }
+.sv-hub__alt { color: #607d8b; font-weight: 400; }
+.sv-hub__note { font-size: .9rem; color: #607d8b; margin-top: .75rem; }
+.sv-hub__split { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.sv-hub__spec { padding-left: 1.1rem; }
+.sv-hub__spec li { margin-bottom: .4rem; }
+.sv-hub__where { list-style: none; padding: 0; }
+.sv-hub__where li { padding: .35rem 0; }
+
+/* Harta interactivă */
+.sv-hubmap { --hub-accent: #006f75; }
+.sv-hubmap__search { background: #fff; border: 1px solid #d9eeee; border-radius: 16px; padding: 1rem 1.25rem; margin-bottom: 1rem; box-shadow: 0 6px 18px rgba(14, 59, 61, .06); }
+.sv-hubmap__label { display: block; font-weight: 700; margin-bottom: .45rem; font-size: 1.05rem; }
+.sv-hubmap__field { display: flex; gap: .5rem; }
+.sv-hubmap__field input { flex: 1; min-width: 0; padding: .7rem .9rem; border: 2px solid #b8e3e3; border-radius: 999px; font-size: 1rem; }
+.sv-hubmap__field input:focus { outline: none; border-color: var(--hub-accent); }
+.sv-hubmap__field button { background: var(--hub-accent); color: #fff; border: 0; border-radius: 999px; padding: .7rem 1.3rem; font-weight: 700; cursor: pointer; }
+.sv-hubmap__notfound { color: #b3261e; margin: .5rem 0 0; }
+.sv-hubmap__result { background: #fff; border-left: 5px solid #00c4c4; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.sv-hubmap__result-title { font-size: 1.08rem; }
+.sv-hubmap__result-list { margin: .5rem 0; padding-left: 1.2rem; }
+.sv-hubmap__result-list span { display: block; font-size: .88rem; color: #607d8b; }
+.sv-hubmap__stage { position: relative; background: #fff; border: 1px solid #d9eeee; border-radius: 16px; padding: .5rem; min-height: 280px; }
+.sv-hubmap__svg { width: 100%; height: auto; display: block; max-height: 86vh; transition: none; }
+.sv-hubmap__tools { display: flex; gap: .5rem; flex-wrap: wrap; margin: .25rem .25rem .5rem; }
+.sv-hubmap__tools button { background: #f2fafa; border: 1px solid #b8e3e3; color: #0e3b3d; border-radius: 999px; padding: .35rem .9rem; font-weight: 600; cursor: pointer; font-size: .9rem; }
+.sv-hubmap__tools button:hover, .sv-hubmap__tools button:focus-visible { background: #d9eeee; }
+.sv-hubmap:not(.is-zoomed) .sv-hubmap__pin.is-clustered:not(:hover):not(:focus-visible):not(.is-active) .sv-hubmap__pin-label { display: none; }
+.sv-hubmap__cluster { font: 700 24px/1 system-ui, sans-serif; fill: #006f75; paint-order: stroke; stroke: #fff; stroke-width: 5px; cursor: pointer; }
+.sv-hubmap__cluster-more { font-size: 18px; font-weight: 600; fill: #607d8b; text-decoration: underline; }
+.sv-hubmap.is-zoomed .sv-hubmap__cluster { display: none; }
+.sv-hubmap__svg path, .sv-hubmap__svg line { vector-effect: non-scaling-stroke; }
+.sv-hubmap__county { fill: #f2fafa; stroke: #0e3b3d; stroke-width: 2.5; }
+.sv-hubmap__uat path { fill: #e3f3f3; stroke: #8fc9c6; stroke-width: .8; transition: fill .15s; }
+.sv-hubmap__uat:hover path, .sv-hubmap__uat:focus path { fill: #b8e3e3; }
+.sv-hubmap__uat.is-current path { fill: #00c4c4; stroke: #006f75; stroke-width: 1.6; }
+.sv-hubmap__uat.is-found path { fill: #ffe9a8; }
+.sv-hubmap__label { font: 700 18px/1 system-ui, sans-serif; fill: #0e3b3d; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
+.sv-hubmap__pin { cursor: pointer; outline: none; }
+.sv-hubmap__pin-shape { fill: #006f75; stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 3px 3px rgba(0,0,0,.25)); transition: transform .15s; }
+.sv-hubmap__pin:hover .sv-hubmap__pin-shape, .sv-hubmap__pin:focus-visible .sv-hubmap__pin-shape, .sv-hubmap__pin.is-active .sv-hubmap__pin-shape { fill: #00c4c4; }
+.sv-hubmap__pin-hole { fill: #fff; }
+.sv-hubmap__pin-label { font: 700 22px/1 system-ui, sans-serif; fill: #0e3b3d; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.sv-hubmap__place-dot { fill: #f4b400; stroke: #fff; stroke-width: 2.5; }
+.sv-hubmap__place-label { font: 700 15px/1 system-ui, sans-serif; fill: #6b4e00; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.sv-hubmap__line { stroke: #f4b400; stroke-width: 2.5; stroke-dasharray: 6 5; }
+.sv-hubmap__card { position: absolute; right: 1rem; top: 1rem; width: min(320px, calc(100% - 2rem)); background: #fff; border-radius: 14px; padding: 1rem 1.1rem; box-shadow: 0 10px 30px rgba(14, 59, 61, .18); border-top: 5px solid #00c4c4; }
+.sv-hubmap__card p { margin-bottom: .4rem; }
+.sv-hubmap__card-title { font-weight: 700; font-size: 1.05rem; }
+.sv-hubmap__card-km { color: #6b4e00; font-weight: 600; }
+.sv-hubmap__specs { font-size: .88rem; color: #0e3b3d; }
+.sv-hubmap__call { font-weight: 700; }
+.sv-hubmap__legend { list-style: none; padding: 0; margin: 1rem 0 .25rem; display: grid; gap: .35rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.sv-hubmap__legend a { color: #006f75; font-weight: 600; }
+.sv-hubmap__legend-sub { color: #607d8b; font-size: .88rem; }
+.sv-hubmap__dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; background: #006f75; margin-right: .4rem; }
+.sv-hubmap__credit { font-size: .78rem; color: #607d8b; margin: 0; }
+.sv-hubmap.is-failed .sv-hubmap__stage { display: none; }
+@media (max-width: 767.98px) {
+    .sv-hubmap__card { position: static; width: auto; margin-top: .5rem; box-shadow: none; border: 1px solid #d9eeee; }
+    .sv-hubmap__field { flex-direction: column; }
+    .sv-hub__hero { padding: 2rem 0 1.5rem; }
+}
+
+/* Secțiunea Facebook */
+.sv-fb { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr) minmax(280px, 500px); align-items: start; }
+.sv-fb__eyebrow { text-transform: uppercase; letter-spacing: .12em; font-weight: 700; font-size: .8rem; color: #006f75; margin-bottom: .4rem; }
+.sv-fb__title { font-size: clamp(1.4rem, 2.6vw, 2rem); color: #0e3b3d; margin-bottom: .8rem; }
+.sv-fb__follow { display: inline-block; background: #1877f2; color: #fff !important; padding: .65rem 1.2rem; border-radius: 999px; font-weight: 700; text-decoration: none; }
+.sv-fb__frame { min-height: 320px; background: #f2fafa; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.sv-fb__frame iframe { display: block; max-width: 100%; }
+.sv-fb__gate { text-align: center; padding: 2rem 1.5rem; max-width: 26rem; }
+.sv-fb__load { background: #006f75; color: #fff; border: 0; border-radius: 999px; padding: .7rem 1.3rem; font-weight: 700; cursor: pointer; }
+.sv-home-hub { background: linear-gradient(180deg, #fff 0%, #f2fafa 100%); }
+.sv-home-hub h2 { color: #0e3b3d; }
+.sv-footer-locs__more { margin: -.25rem 0 .75rem; font-size: .9rem; }
+.sv-footer-locs__more a { font-weight: 600; }
+@media (max-width: 767.98px) { .sv-fb { grid-template-columns: 1fr; } }
