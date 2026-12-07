@@ -24,7 +24,7 @@ final class FooterLocations
         ['REUMATOLOGIE | REABILITARE MEDICALĂ | MEDICINĂ INTERNĂ', 'str. Constandin Hagi Stoian nr. 3C, Târgu Mureș (cartier Unirii)', 'Str. Constandin Hagi Stoian, nr. 3, Târgu Mureș', '/locatii#unirii', 'cartier-unirii'],
         ['PEDIATRIE | NEUROLOGIE | PSIHIATRIE', 'str. Ion Heliade Rădulescu, Târgu Mureș (cartier Maurer)', 'str. Ion Heliade Radulescu, nr. 86, Târgu Mureș', '/sevalia-cabinet-maurer-mures', 'cartier-maurer'],
         ['MEDICINĂ DE FAMILIE | BAND', 'Strada Păcii 19, Band, jud. Mureș', 'Strada Păcii 19, 547065 Band', '/medicina-de-familie-band-mures', 'band'],
-        ['MEDICINĂ DE FAMILIE | PSIHOLOGIE | SÂNCRAIU DE MUREȘ', 'str. Principală nr. 98, Sâncraiu de Mureș — la giratoriu', 'Strada Principală 98, 547525 Sâncraiu de Mureș, județul Mureș, România', '/medicina-de-familie-sancraiu-de-mures', 'sancraiu-de-mures'],
+        ['MEDICINĂ DE FAMILIE | PSIHOLOGIE | SÂNCRAIU DE MUREȘ', 'str. Principală nr. 98, Sâncraiu de Mureș — la giratoriu', '46.5510076, 24.526374', '/medicina-de-familie-sancraiu-de-mures', 'sancraiu-de-mures'],
     ];
 
     public static function html(): string

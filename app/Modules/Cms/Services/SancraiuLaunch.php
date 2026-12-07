@@ -28,7 +28,8 @@ final class SancraiuLaunch
 
     public const ADDRESS = 'str. Principală nr. 98';
 
-    public const MAP_QUERY = 'Strada Principală 98, 547525 Sâncraiu de Mureș, județul Mureș, România';
+    /** Punctul exact (str. Principală nr. 98, la giratoriu, după OpenStreetMap): căutarea după adresă ducea în Nazna. */
+    public const MAP_QUERY = '46.5510076, 24.526374';
 
     public const PHONE = '0759 023 105';
 
@@ -105,7 +106,7 @@ final class SancraiuLaunch
                     .'<a href="tel:'.preg_replace('/[^0-9+]/', '', self::PHONE_2).'">'.self::PHONE_2.'</a></p>'
                     .'<p><strong>Specialități:</strong> Medicină de familie, psihologie</p>'
                     .'<p><strong>Program:</strong> luni – vineri, <a href="'.self::PATH.'#program">programul detaliat</a></p>'
-                    .'<p><a href="'.self::PATH.'">Despre Sevalia Sâncraiu de Mureș</a> · <a href="https://maps.google.com/maps?q='.rawurlencode(self::MAP_QUERY).'" target="_blank" rel="noopener">Deschide în Google Maps</a></p>'
+                    .'<p><a href="'.self::PATH.'">Despre Sevalia Sâncraiu de Mureș</a> · <a data-location="sancraiu-de-mures" href="https://maps.google.com/maps?q='.rawurlencode(self::MAP_QUERY).'" target="_blank" rel="noopener">Deschide în Google Maps</a></p>'
                     .'</div></div>';
                 // Patru locații: două pe rând.
                 $html = str_replace('class="col-lg-4 pb24 o_colored_level"', 'class="col-lg-6 pb24 o_colored_level"', $html);

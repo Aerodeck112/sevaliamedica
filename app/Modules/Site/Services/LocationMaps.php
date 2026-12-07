@@ -7,7 +7,7 @@ use App\Modules\Clinic\Models\Location;
 /**
  * Hărțile locațiilor de pe site (subsol, pagina unei locații) marcate cu data-location="<slug>" caută ce scrie în
  * Administrare → Locații → „Adresă pentru hartă”. Dacă Google pune acul greșit (ex. Sâncraiu de Mureș găsit în satul
- * Nazna), acolo se pot lipi coordonatele din Google Maps (ex. „46.5463, 24.5182”) și toate hărțile se corectează.
+ * Nazna), acolo se pot lipi coordonatele din Google Maps (latitudine, longitudine) și toate hărțile se corectează.
  */
 final class LocationMaps
 {

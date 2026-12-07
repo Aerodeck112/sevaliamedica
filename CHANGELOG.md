@@ -3,6 +3,14 @@
 Formatul: o secțiune `## [versiune] — dată` pentru fiecare release. Textul secțiunii este inclus în pachetul de
 actualizare și afișat administratorului înainte de instalare.
 
+## [0.9.14] — 2026-12-07
+
+Se poate instala direct peste 0.9.1 – 0.9.13 (semnat cu cheia `3579dcd25cf84891`).
+
+- Harta Sâncraiu de Mureș arată acum punctul exact al clădirii de pe str. Principală nr. 98, la giratoriu
+  (46.5510076, 24.526374, după OpenStreetMap), nu satul Nazna — pe pagina locației, pe `/locatii` și în subsol.
+  Dacă în Administrare → Locații → „Adresă pentru hartă” clinica a scris deja altceva, valoarea ei rămâne.
+
 ## [0.9.13] — 2026-12-07
 
 Se poate instala direct peste 0.9.1 – 0.9.12 (semnat cu cheia `3579dcd25cf84891`).

@@ -26,7 +26,7 @@ class FooterLocationsTest extends TestCase
         $this->assertSame(4, substr_count($html, 'class="sv-footer-loc"'));
         $this->assertStringNotContainsString('s_map', $html, 'hărțile puse una sub alta dispar');
         $this->assertStringContainsString('MEDICINĂ DE FAMILIE | PSIHOLOGIE | SÂNCRAIU DE MUREȘ', $html);
-        $this->assertStringContainsString(rawurlencode('Strada Principală 98, 547525 Sâncraiu de Mureș, județul Mureș, România'), $html);
+        $this->assertStringContainsString(rawurlencode('46.5510076, 24.526374'), $html);
         $this->assertStringContainsString('g-height-12', $html);
         $this->assertStringContainsString('grid-area: 1 / 8 / 13 / 13', $html);
         $this->assertStringContainsString('© Copyright Sevalia Medica 2026.', $html, 'restul subsolului rămâne');
@@ -60,6 +60,6 @@ class FooterLocationsTest extends TestCase
 
         $html = (string) $this->get(\App\Modules\Cms\Services\SancraiuLaunch::PATH)->assertOk()->getContent();
         $this->assertStringContainsString('maps.google.com/maps?q='.rawurlencode('46.5469, 24.5170').'&amp;t=m', $html);
-        $this->assertStringNotContainsString(rawurlencode('Strada Principală 98, 547525'), $html);
+        $this->assertStringNotContainsString('maps?q='.rawurlencode('46.5510076'), $html);
     }
 }

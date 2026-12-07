@@ -21,7 +21,8 @@ final class SancraiuPage
 
     public const ADDRESS = 'str. Principală nr. 98';
 
-    public const MAP_QUERY = 'Strada Principală 98, 547525 Sâncraiu de Mureș, județul Mureș, România';
+    /** Punctul exact (str. Principală nr. 98, la giratoriu, după OpenStreetMap): căutarea după adresă ducea în Nazna. */
+    public const MAP_QUERY = '46.5510076, 24.526374';
 
     public const PHONE = '0759 023 105';
 

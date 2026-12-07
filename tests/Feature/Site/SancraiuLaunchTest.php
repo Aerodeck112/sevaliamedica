@@ -64,8 +64,8 @@ class SancraiuLaunchTest extends TestCase
         $this->assertStringContainsString('Dr. Tovissi Gabriela — medic de familie', $html);
         $this->assertStringContainsString('<th scope="row">Marți</th><td>15:00 – 21:00</td><td>14:00 – 15:00</td>', $html);
         $this->assertStringContainsString('Godan Ioana — psiholog', $html);
-        // Harta caută adresa în Sâncraiu de Mureș (codul poștal 547525), nu în satul Nazna.
-        $this->assertStringContainsString(rawurlencode('Strada Principală 98, 547525 Sâncraiu de Mureș, județul Mureș, România'), $html);
+        // Harta arată punctul exact de la giratoriu (str. Principală nr. 98), nu satul Nazna.
+        $this->assertStringContainsString(rawurlencode('46.5510076, 24.526374'), $html);
         $this->assertStringContainsString('<th scope="row">Vineri</th><td>15:00 – 19:00</td>', $html);
         $this->assertSame(1, preg_match_all('~<h1\b~', $html));
         $this->assertStringContainsString('tel:0759023105', $html);
