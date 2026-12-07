@@ -119,6 +119,11 @@ Lângă fiecare ZIP se scrie `<zip>.sha256`.
 - **Cheie compromisă**: nu mai semnați nimic cu ea; release de urgență (semnat cu o cheie încă de încredere) care o
   elimină din `config/update-keys/`. Dacă nu mai există o cheie de încredere necompromisă, actualizarea se face manual
   (instalare nouă în `releases/` din pachet verificat prin canal separat), apoi `recovery.php`/`current.json`.
+- **Rotația cheii fără cheia veche** (fraza pierdută, folosită la 2026-12-07): se generează cheia nouă și se pune în
+  `config/update-keys/`; pe server, din cPanel → File Manager, fișierul `<id>.pub` se urcă în
+  `sevalia/releases/<versiunea activă>/config/update-keys/` (versiunea activă apare în Panou → Actualizări). Aplicația
+  citește cheile la fiecare verificare, deci pachetul semnat cu cheia nouă este acceptat imediat; versiunea nouă
+  aduce apoi cheia în propriul `config/update-keys/`. Fișierul `.pub` este doar cheia **publică** (nu e secret).
 
 ## 8. Ce nu este încă validat
 
