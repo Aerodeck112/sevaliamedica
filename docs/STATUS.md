@@ -188,3 +188,13 @@ Confirmate de clinică la 2026-10-25 (PHP 8.3+, SSH/Terminal, Composer, cron); *
   kinetoterapie (0.10.3: secțiune dedicată și răspunsul „Da” în întrebările frecvente). **Neconfirmat**: condițiile
   concrete (actele, numărul de ședințe, termenele) — pagina îndrumă pacientul să sune. Tarifele nu apar pe pagini.
 
+## Adresa canonică după APP_URL (0.10.4)
+
+- Problemă găsită în producție (2026-12-08): canonical `https://www.sevalia.ro/...`, dar www redirecționează 301 la
+  `https://sevalia.ro`; Search Console: 152 de pagini neindexate, 26 indexate (04.12.2026). Analiza SEO din panou
+  dădea 80 (202 erori `legacy_reference` pe imaginile de pe sevalia.ro).
+- Implementat: `sevalia.site.canonical_host` = `SEVALIA_CANONICAL_URL` sau, implicit, `APP_URL`; analiza tratează
+  domeniul siteului cu/fără www ca propriu; verificarea de site `canonical_host_mismatch`; golirea cache-ului paginilor.
+- **De făcut (clinică, după instalare)**: în Search Console — retrimiterea sitemapului `https://sevalia.ro/sitemap.xml`
+  și „Validați remedierea” la motivele de neindexare; reindexarea durează zile–săptămâni.
+

@@ -55,7 +55,8 @@ variabila `SEVALIA_DEPLOY_PATH` (ex. `SetEnv` în `.htaccess`, dacă hostingul p
    echo "$HOME/sevalia/shared" > ~/sevalia/releases/<v>/.shared-path
    cp ~/sevalia/releases/<v>/.env.example ~/sevalia/shared/.env && chmod 600 ~/sevalia/shared/.env
    ```
-4. **Configurare** `~/sevalia/shared/.env`: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://www.sevalia.ro`,
+4. **Configurare** `~/sevalia/shared/.env`: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=` adresa pe care răspunde efectiv siteul (azi `https://sevalia.ro`; varianta cu/fără „www.” se
+   redirecționează la ea, iar adresa canonică pentru Google o urmează automat — nu setați `SEVALIA_CANONICAL_URL`),
    `SEVALIA_STAGE=production`, `SEVALIA_DEPLOY_PATH=/home/<cont>/sevalia`, `SEVALIA_PUBLIC_PATH=/home/<cont>/public_html`,
    datele bazei, `SESSION_SECURE_COOKIE=true`, setările SMTP (§5). `APP_KEY` și `SEVALIA_BLIND_INDEX_KEY` rămân goale:
    le generează instalarea.

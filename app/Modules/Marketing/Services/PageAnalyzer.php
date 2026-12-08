@@ -124,10 +124,10 @@ class PageAnalyzer
             $add('link_broken', $broken);
         }
         if (preg_match_all('#(?:https?://(?:www\.)?sevalia\.ro)?/web/(?:image|content)[^"\'\s)]*|https?://(?:www\.)?sevalia\.ro/[^"\'\s)]*#i', $html, $m)) {
-            $canonicalHost = parse_url($canonicalBase, PHP_URL_HOST);
+            $own = self::ownHosts($canonicalBase);
             foreach (array_slice(array_unique($m[0]), 0, 5) as $ref) {
-                // Linkurile absolute către domeniul canonic (ex. canonical, og:url) sunt corecte după lansare.
-                if (! str_contains($ref, '/web/') && $canonicalHost && parse_url($ref, PHP_URL_HOST) === $canonicalHost) {
+                // Linkurile absolute către domeniul siteului (canonical, og:url, imagini) sunt corecte după lansare.
+                if (! str_contains($ref, '/web/') && in_array(self::bareHost((string) parse_url($ref, PHP_URL_HOST)), $own, true)) {
                     continue;
                 }
                 $add('legacy_reference', $ref);
@@ -190,6 +190,22 @@ class PageAnalyzer
         }
 
         return max(0, 100 - array_sum($penalty));
+    }
+
+    /** Domeniile siteului: cel canonic și cel din APP_URL, fără „www.”. */
+    private static function ownHosts(string $canonicalBase): array
+    {
+        return array_values(array_filter(array_unique([
+            self::bareHost((string) parse_url($canonicalBase, PHP_URL_HOST)),
+            self::bareHost((string) parse_url((string) config('app.url'), PHP_URL_HOST)),
+        ])));
+    }
+
+    public static function bareHost(string $host): string
+    {
+        $host = strtolower($host);
+
+        return str_starts_with($host, 'www.') ? substr($host, 4) : $host;
     }
 
     public static function clean(string $text): string

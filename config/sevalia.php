@@ -28,7 +28,9 @@ return [
     'media_url' => '/media',
     'site' => [
         'page_cache' => env('SEVALIA_PAGE_CACHE', null) === null ? null : (bool) env('SEVALIA_PAGE_CACHE'),
-        'canonical_host' => env('SEVALIA_CANONICAL_URL', 'https://www.sevalia.ro'),
+        // Adresa canonică urmează adresa siteului (APP_URL), aceeași pe care CanonicalHost redirecționează varianta
+        // cu/fără „www.”. Altfel Google primea canonical spre www.sevalia.ro, care redirecționa înapoi la sevalia.ro.
+        'canonical_host' => env('SEVALIA_CANONICAL_URL') ?: env('APP_URL', 'https://www.sevalia.ro'),
     ],
 
     // Surse externe permise de Content-Security-Policy. Se adaugă numai servicii confirmate.

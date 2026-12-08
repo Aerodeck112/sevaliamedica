@@ -191,6 +191,11 @@ class SeoAuditService
         if (! str_starts_with(self::base(), 'https://')) {
             $add('no_https', 'error', 'Adresa canonică a siteului nu folosește HTTPS.');
         }
+        $canonicalHost = strtolower((string) parse_url(self::base(), PHP_URL_HOST));
+        $siteHost = strtolower((string) parse_url((string) config('app.url'), PHP_URL_HOST));
+        if ($canonicalHost !== '' && $siteHost !== '' && $canonicalHost !== $siteHost) {
+            $add('canonical_host_mismatch', 'error', sprintf('Adresa canonică trimisă la Google (%s) diferă de adresa siteului (%s): Google primește linkuri spre o adresă care redirecționează. Ștergeți SEVALIA_CANONICAL_URL din .env sau puneți-l egal cu APP_URL.', $canonicalHost, $siteHost));
+        }
         if (! $this->settings->get('marketing.verification.google')) {
             $add('gsc_missing', 'warn', 'Google Search Console nu este verificat (codul de verificare lipsește).');
         }

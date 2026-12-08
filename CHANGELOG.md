@@ -3,6 +3,21 @@
 Formatul: o secțiune `## [versiune] — dată` pentru fiecare release. Textul secțiunii este inclus în pachetul de
 actualizare și afișat administratorului înainte de instalare.
 
+## [0.10.4] — 2026-12-08
+
+Se poate instala direct peste 0.9.1 – 0.10.3 (semnat cu cheia `3579dcd25cf84891`).
+
+**Corectură importantă pentru indexarea în Google: adresa canonică.**
+
+- Siteul răspunde pe `sevalia.ro` (www.sevalia.ro redirecționează aici), dar fiecare pagină îi declara lui Google ca
+  adresă oficială `www.sevalia.ro/...` — adică o adresă care redirecționa înapoi. Semnalele contradictorii explică
+  numărul mare de pagini neindexate din Search Console. Acum adresa canonică (canonical, og:url, sitemap, date
+  structurate) urmează automat adresa siteului din `APP_URL`.
+- Analiza SEO din panou nu mai marchează imaginile și linkurile de pe propriul domeniu drept „trimiteri la siteul
+  vechi” (cele 202 erori și scorul 80 veneau de aici). Doar căile Odoo (`/web/image`, `/web/content`) rămân erori.
+- Verificare nouă în analiza de site: semnalează dacă adresa canonică diferă de adresa siteului.
+- La instalare se golește cache-ul paginilor publice, ca noua adresă să apară imediat.
+
 ## [0.10.3] — 2026-12-08
 
 Se poate instala direct peste 0.9.1 – 0.10.2 (semnat cu cheia `3579dcd25cf84891`).
