@@ -176,3 +176,14 @@ Confirmate de clinică la 2026-10-25 (PHP 8.3+, SSH/Terminal, Composer, cron); *
 - Pozițiile în Google nu depind doar de site: profilul Google Business (unde Sevalia este deja prima, 4,9★, 156 de
   recenzii, la „recuperare medicală tg mureș”), recenziile și linkurile externe contează; reindexarea durează
   de la câteva zile la câteva săptămâni după publicare.
+
+## Conținut pentru pacienți: recuperare medicală și kinetoterapie (0.10.2)
+
+- Implementat: secțiuni informative și întrebări frecvente (FAQPage) pe `/recuperare-medicala-mures` (~2.200 de
+  cuvinte pe pagină, față de ~55) și `/kinetoterapie`. Sursa: `App\Modules\Cms\Services\RecoveryContent`. Analiza SEO
+  rămâne 100.
+- **De validat (clinică)**: textele sunt informații medicale generale, scrise prudent (planul îl stabilește medicul,
+  orientările după operații depind de chirurg); trebuie recitite de medicul de reabilitare medicală al Sevalia.
+- **Neconfirmat**: dacă și în ce condiții se pot folosi bilete de trimitere pentru recuperare/kinetoterapie la
+  Sevalia — pagina nu afirmă nimic, îndrumă pacientul să sune. Tarifele nu apar pe pagini.
+

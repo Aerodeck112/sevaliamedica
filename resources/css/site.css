@@ -802,3 +802,19 @@ body.sv-menu-open .sv-assist { display: none !important; }
 .sv-services li { border-left: 4px solid #00c4c4; padding: .2rem 0 .2rem .9rem; }
 .sv-services a { font-weight: 700; display: block; margin-bottom: .15rem; }
 .sv-services span { font-size: .93rem; line-height: 1.5; color: #3d5457; }
+
+/* Ghiduri pentru pacienți pe paginile de recuperare (0.10.2). */
+.sv-ghid { color: #0e3b3d; }
+.sv-ghid--alt { background: #f2fafa; }
+.sv-ghid .container { max-width: 960px; }
+.sv-ghid h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); margin-bottom: 1rem; color: #0e3b3d; }
+.sv-ghid h3 { font-size: 1.12rem; margin: 1.4rem 0 .5rem; color: #0e3b3d; }
+.sv-ghid p, .sv-ghid li { line-height: 1.65; }
+.sv-ghid ul, .sv-ghid ol { padding-left: 1.25rem; margin-bottom: 1rem; }
+.sv-ghid li { margin-bottom: .4rem; }
+.sv-ghid a { color: #006f75; }
+.sv-ghid .row > [class*="col-"] { margin-bottom: 1rem; }
+.sv-steps { counter-reset: pas; list-style: none; padding-left: 0 !important; }
+.sv-steps li { counter-increment: pas; position: relative; padding-left: 2.6rem; margin-bottom: 1rem; }
+.sv-steps li::before { content: counter(pas); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #006f75; color: #fff; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.sv-ghid.s_faq_collapse .card { margin-bottom: .5rem; border: 1px solid #d6ecec; }

@@ -57,6 +57,9 @@ paginile sunt verificate în CMS.
   (`/recuperare-medicala-mures`); titluri și descrieri pentru Google scurtate la limitele recomandate din textele
   existente (lista în `App\Modules\Cms\Services\SeoLaunch`); secțiuni noi, generate din date, pe paginile de
   servicii (localitățile din zonă, terapiile de recuperare). Textele paginilor nu s-au modificat.
+- 2026-12-08 (0.10.2): secțiuni noi pentru pacienți pe `/recuperare-medicala-mures` și `/kinetoterapie`
+  (`App\Modules\Cms\Services\RecoveryContent`), adăugate ca blocuri separate; textele originale (inclusiv lista de
+  cuvinte-cheie fără diacritice de pe „Recuperare medicală”) nu s-au modificat.
 - Deschis: afirmațiile din secțiunea „Afirmații care merită verificate” (decontări, „peste 1.000 de pacienți”,
   „efecte dovedite”) și programul de vineri din pagina de confirmare — rămân neschimbate până la confirmarea clinicii.
 

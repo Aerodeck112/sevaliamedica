@@ -3,6 +3,23 @@
 Formatul: o secțiune `## [versiune] — dată` pentru fiecare release. Textul secțiunii este inclus în pachetul de
 actualizare și afișat administratorului înainte de instalare.
 
+## [0.10.2] — 2026-12-08
+
+Se poate instala direct peste 0.9.1 – 0.10.1 (semnat cu cheia `3579dcd25cf84891`).
+
+**Conținut pentru pacienți pe „Recuperare medicală” și „Kinetoterapie”.**
+
+- „Recuperare medicală”: secțiuni noi — pentru cine este recuperarea (după operații, fracturi, leziuni sportive,
+  coloană, afecțiuni reumatologice și neurologice), cum decurge un program (programare, consult, plan, ședințe,
+  reevaluare), orientări după proteză, ligament încrucișat, fracturi, AVC și hernie de disc, ce aduceți la prima
+  programare, semnele pentru care mergeți de urgență la medic și 8 întrebări frecvente.
+- „Kinetoterapie”: kinetoterapia în afecțiunile frecvente (coloană, genunchi și șold, umăr, recuperare neurologică)
+  și 6 întrebări frecvente (preț, bilet de trimitere, copii, număr de ședințe, îmbrăcăminte, exerciții acasă).
+- Întrebările frecvente apar în Google ca date structurate (FAQPage). Fără tarife, fără condiții CAS și fără nume de
+  medici în textele noi; pentru bilet de trimitere și preț pacientul este îndrumat să sune la 0365 403 001.
+- Textele existente nu se modifică; secțiunile noi se pot edita sau ascunde din editorul paginii. **De recitit de
+  medicul de reabilitare medicală al clinicii înainte de promovare.**
+
 ## [0.10.1] — 2026-12-08
 
 Se poate instala direct peste 0.9.1 – 0.10.0 (semnat cu cheia `3579dcd25cf84891`).
