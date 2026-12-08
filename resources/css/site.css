@@ -786,3 +786,19 @@ body.sv-menu-open .sv-assist { display: none !important; }
 .sv-footer-locs__more { margin: -.25rem 0 .75rem; font-size: .9rem; }
 .sv-footer-locs__more a { font-weight: 600; }
 @media (max-width: 767.98px) { .sv-fb { grid-template-columns: 1fr; } }
+
+/* Sevalia Hub pe paginile de servicii: localitățile din zonă și terapiile de recuperare (0.10.1). */
+.sv-zone { background: #f2fafa; color: #0e3b3d; }
+.sv-zone--services { background: #fff; }
+.sv-zone h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); margin-bottom: 1rem; color: #0e3b3d; }
+.sv-zone__lead { max-width: 56rem; line-height: 1.6; }
+.sv-zone a { color: #006f75; }
+.sv-zone__list { list-style: none; padding: 0; margin: 1.25rem 0; columns: 3 15rem; column-gap: 2rem; }
+.sv-zone__list li { break-inside: avoid; padding: .35rem 0; border-bottom: 1px dashed #c9e6e3; }
+.sv-zone__list a { font-weight: 700; }
+.sv-zone__list span { display: block; font-size: .88rem; color: #4f6b6e; }
+.sv-zone__note { font-size: .92rem; color: #4f6b6e; margin: 0; }
+.sv-services { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: .9rem 2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.sv-services li { border-left: 4px solid #00c4c4; padding: .2rem 0 .2rem .9rem; }
+.sv-services a { font-weight: 700; display: block; margin-bottom: .15rem; }
+.sv-services span { font-size: .93rem; line-height: 1.5; color: #3d5457; }

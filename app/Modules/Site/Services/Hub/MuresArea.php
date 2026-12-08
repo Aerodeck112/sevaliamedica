@@ -129,6 +129,51 @@ final class MuresArea
         return $out;
     }
 
+    /**
+     * Localitățile (unități administrative) pentru care o locație este cea mai apropiată Sevalia — dintre locațiile care
+     * au specialitatea dată, dacă e dată. Ordonate după distanță; completate cu cele mai apropiate unități până la
+     * minimum $min, ca lista să nu fie goală pentru o locație din oraș.
+     *
+     * @return list<array{slug: string, name: string, type: string, km: float, villages: int}>
+     */
+    public function zone(string $locationSlug, ?string $specialty = null, int $count = 12, int $min = 6): array
+    {
+        $location = collect($this->network())->firstWhere('slug', $locationSlug);
+        if (! $location) {
+            return [];
+        }
+        $offering = array_values(array_filter($this->network(), fn ($l) => $specialty === null || in_array($specialty, array_column($l['specialties'], 'slug'), true)));
+        if ($specialty !== null && ! in_array($locationSlug, array_column($offering, 'slug'), true)) {
+            $offering[] = $location;
+        }
+        $own = [];
+        $rest = [];
+        foreach ($this->uats() as $u) {
+            $km = self::km($u['lat'], $u['lon'], $location['lat'], $location['lon']);
+            $nearest = null;
+            foreach ($offering as $l) {
+                $d = self::km($u['lat'], $u['lon'], $l['lat'], $l['lon']);
+                if ($nearest === null || $d < $nearest[1]) {
+                    $nearest = [$l['slug'], $d];
+                }
+            }
+            $item = ['slug' => $u['slug'], 'name' => $u['name'], 'type' => $u['type'], 'km' => $km, 'villages' => count($u['villages'])];
+            if ($nearest && $nearest[0] === $locationSlug) {
+                $own[] = $item;
+            } else {
+                $rest[] = $item;
+            }
+        }
+        usort($own, fn ($a, $b) => $a['km'] <=> $b['km']);
+        usort($rest, fn ($a, $b) => $a['km'] <=> $b['km']);
+        $list = array_slice($own, 0, $count);
+        if (count($list) < $min) {
+            $list = array_merge($list, array_slice($rest, 0, $min - count($list)));
+        }
+
+        return $list;
+    }
+
     /** Unitățile vecine (după distanța dintre reședințe). @return list<array<string, mixed>> */
     public function neighbours(array $uat, int $count = 6): array
     {

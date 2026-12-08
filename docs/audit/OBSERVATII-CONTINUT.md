@@ -53,6 +53,10 @@ paginile sunt verificate în CMS.
 - 2026-11-02 (0.9.7, audit): H1 pe toate paginile, titluri pentru Google, corecturile de mai sus, „La [Clinică]” →
   „La Sevalia” (Pediatrie), marcaje „[u1]” eliminate (Politica de confidențialitate, Termeni), pagini noi
   `/neurologie`, `/dry-needling`, `/locatii`, meniul „Locații”, iconițe în buline, „Powered by Vitim”.
+- 2026-12-08 (0.10.1, SEO 100): H1 „Recuperare Medicală SEVALIA” → „Recuperare medicală în Târgu Mureș”
+  (`/recuperare-medicala-mures`); titluri și descrieri pentru Google scurtate la limitele recomandate din textele
+  existente (lista în `App\Modules\Cms\Services\SeoLaunch`); secțiuni noi, generate din date, pe paginile de
+  servicii (localitățile din zonă, terapiile de recuperare). Textele paginilor nu s-au modificat.
 - Deschis: afirmațiile din secțiunea „Afirmații care merită verificate” (decontări, „peste 1.000 de pacienți”,
   „efecte dovedite”) și programul de vineri din pagina de confirmare — rămân neschimbate până la confirmarea clinicii.
 

@@ -18,6 +18,7 @@ use App\Modules\Cms\Services\HubLaunch;
 use App\Modules\Cms\Services\MediaLibrary;
 use App\Modules\Cms\Services\PageService;
 use App\Modules\Cms\Services\SancraiuLaunch;
+use App\Modules\Cms\Services\SeoLaunch;
 use App\Modules\Cms\Services\SiteFixes;
 use Carbon\Carbon;
 use DOMElement;
@@ -122,6 +123,7 @@ class SiteImporter
         $this->report['audit_2026_11'] = SiteFixes::run(app(PageService::class));
         $this->report['locatie_sancraiu'] = SancraiuLaunch::run(app(PageService::class));
         $this->report['sevalia_hub'] = HubLaunch::run(app(PageService::class));
+        $this->report['seo_100'] = SeoLaunch::run(app(PageService::class));
         if (($logo = $this->mediaFor('/web/image/website/1/logo/sevalia.ro?unique=b2c6804')) && ! app(Settings::class)->get('site.logo_media_id')) {
             app(Settings::class)->set('site.logo_media_id', $logo->id);
         }

@@ -26,7 +26,7 @@ class SiteView
         $settings = (array) ($version->settings ?? []);
         // Schițele anatomice se adaugă peste conținut; JSON-LD și descrierea se calculează din conținutul original.
         $content = $rendered['main'];
-        $rendered['main'] = Hub\Widgets::expand(LocationMaps::fix(A11y::fix(SiteIcons::fix($this->anatomy->decorate($rendered['main'], $page->path)))));
+        $rendered['main'] = Hub\Widgets::expand(LocationMaps::fix(A11y::fix(SiteIcons::fix($this->anatomy->decorate($rendered['main'], $page->path)))), $page->path);
         if ($page->path === '/') {
             $rendered['main'] = $this->anatomy->withBodyMap($rendered['main']);
         }

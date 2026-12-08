@@ -3,6 +3,26 @@
 Formatul: o secțiune `## [versiune] — dată` pentru fiecare release. Textul secțiunii este inclus în pachetul de
 actualizare și afișat administratorului înainte de instalare.
 
+## [0.10.1] — 2026-12-08
+
+Se poate instala direct peste 0.9.1 – 0.10.0 (semnat cu cheia `3579dcd25cf84891`).
+
+**Scor SEO 100 și geo-SEO pe paginile de servicii.**
+
+- Titluri și descrieri pentru Google în limitele recomandate (30–65 / 70–160 de caractere) pe prima pagină, blog,
+  reumatologie, neurologie, AlterG, Baia Stanger, CPMotion, dry needling, cabinetul Maurer, termeni. Se schimbă doar
+  valorile care sunt încă în afara limitelor; ce a corectat deja clinica din panou rămâne.
+- Pagina de confirmare după formularul de contact este exclusă din Google; contact, locații, tarife, ghidul de
+  medicină internă și pagina de ofertă Emsella sunt marcate „informative”.
+- „Recuperare medicală”: titlul principal (H1) devine „Recuperare medicală în Târgu Mureș”, iar pagina primește lista
+  tuturor terapiilor de recuperare Sevalia, fiecare cu descrierea de pe pagina ei.
+- Pe paginile de servicii (recuperare, kinetoterapie, fizioterapie, reabilitare, reumatologie, medicină internă,
+  neurologie, pediatrie, psihiatrie, cabinetul Maurer, Band, Sâncraiu de Mureș, dry needling, servicii): secțiunea
+  „… aproape de dumneavoastră” cu adresa, telefonul și comunele din județ pentru care locația este cea mai apropiată,
+  cu link spre pagina fiecărei comune.
+- În analiza SEO din panou toate paginile au 100. Rămân de completat de clinică: codul Google Search Console și linkul
+  profilului Google Business (Marketing → Google și AI).
+
 ## [0.10.0] — 2026-12-07
 
 Se poate instala direct peste 0.9.1 – 0.9.14 (semnat cu cheia `3579dcd25cf84891`).

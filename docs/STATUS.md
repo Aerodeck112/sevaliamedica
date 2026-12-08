@@ -164,3 +164,15 @@ Confirmate de clinică la 2026-10-25 (PHP 8.3+, SSH/Terminal, Composer, cron); *
   traficul din centre de date; de verificat pe siteul public după instalare.
 - Distanțele sunt în linie dreaptă și sunt afișate ca atare.
 
+
+## SEO 100 și geo-SEO pe paginile de servicii (0.10.1)
+
+- Implementat: analiza SEO din panou dă 100 pe toate cele 66 de pagini (0 erori, 0 avertismente pe pagini).
+  Titluri și descrieri în limite, pagina de confirmare `noindex`, paginile informative marcate, H1 cu localitatea pe
+  „Recuperare medicală”, secțiunile „aproape de dumneavoastră” (widgetul `zona`) și lista terapiilor de recuperare
+  (widgetul `servicii`) pe paginile de servicii. Lista paginilor: `App\Modules\Cms\Services\SeoLaunch`.
+- **Blocat de date (clinică)**: codul de verificare Google Search Console și linkul profilului Google Business
+  (Marketing → Google și AI) — singurele avertismente rămase în auditul de site.
+- Pozițiile în Google nu depind doar de site: profilul Google Business (unde Sevalia este deja prima, 4,9★, 156 de
+  recenzii, la „recuperare medicală tg mureș”), recenziile și linkurile externe contează; reindexarea durează
+  de la câteva zile la câteva săptămâni după publicare.
