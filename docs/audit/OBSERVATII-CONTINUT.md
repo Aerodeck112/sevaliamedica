@@ -60,6 +60,8 @@ paginile sunt verificate în CMS.
 - 2026-12-08 (0.10.2): secțiuni noi pentru pacienți pe `/recuperare-medicala-mures` și `/kinetoterapie`
   (`App\Modules\Cms\Services\RecoveryContent`), adăugate ca blocuri separate; textele originale (inclusiv lista de
   cuvinte-cheie fără diacritice de pe „Recuperare medicală”) nu s-au modificat.
+- 2026-12-08 (0.10.3): după confirmarea clinicii, secțiunile noi spun că se primesc pacienți cu bilet de
+  trimitere (fără condiții CAS detaliate).
 - Deschis: afirmațiile din secțiunea „Afirmații care merită verificate” (decontări, „peste 1.000 de pacienți”,
   „efecte dovedite”) și programul de vineri din pagina de confirmare — rămân neschimbate până la confirmarea clinicii.
 

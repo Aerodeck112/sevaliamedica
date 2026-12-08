@@ -3,6 +3,18 @@
 Formatul: o secțiune `## [versiune] — dată` pentru fiecare release. Textul secțiunii este inclus în pachetul de
 actualizare și afișat administratorului înainte de instalare.
 
+## [0.10.3] — 2026-12-08
+
+Se poate instala direct peste 0.9.1 – 0.10.2 (semnat cu cheia `3579dcd25cf84891`).
+
+**Recuperare medicală și kinetoterapie cu bilet de trimitere.**
+
+- Clinica a confirmat că primește pacienți cu bilet de trimitere. „Recuperare medicală” primește secțiunea
+  „Recuperare medicală cu bilet de trimitere”, iar la întrebările frecvente de pe „Recuperare medicală” și
+  „Kinetoterapie” răspunsul devine „Da”, cu îndrumarea de a suna la 0365 403 001 pentru acte și locuri disponibile.
+- Se actualizează doar secțiunile rămase exact cum au fost publicate în 0.10.2; ce a modificat clinica din editor
+  rămâne neschimbat.
+
 ## [0.10.2] — 2026-12-08
 
 Se poate instala direct peste 0.9.1 – 0.10.1 (semnat cu cheia `3579dcd25cf84891`).

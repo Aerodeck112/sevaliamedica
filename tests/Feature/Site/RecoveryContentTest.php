@@ -62,6 +62,8 @@ class RecoveryContentTest extends TestCase
         // Întrebările frecvente ajung în datele structurate.
         $this->assertStringContainsString('"FAQPage"', $html);
         $this->assertStringContainsString('Pot face recuperare medicală cu bilet de trimitere?', $html);
+        $this->assertStringContainsString('Da, la Sevalia primim pacienți pentru recuperare medicală și cu bilet de trimitere.', $html);
+        $this->assertStringContainsString('<h3>Recuperare medicală cu bilet de trimitere</h3>', $html);
         // Fără tarife inventate.
         $this->assertDoesNotMatchRegularExpression('/\d+\s*(lei|ron)\b/i', strip_tags($html));
 
@@ -69,6 +71,36 @@ class RecoveryContentTest extends TestCase
 
         // A doua rulare nu mai schimbă nimic.
         $this->assertSame([], RecoveryContent::run(app(PageService::class))['pages']);
+    }
+
+    public function test_blocks_edited_in_the_panel_are_not_overwritten(): void
+    {
+        RecoveryContent::run(app(PageService::class));
+        $service = app(PageService::class);
+        // Blocuri schimbate din panou (amprentă care nu e în PREVIOUS): rămân cum le-a lăsat clinica.
+        $old = '<p>Întrebări rescrise de clinică.</p>';
+        $rec = Page::where('path', '/recuperare-medicala-mures')->first();
+        $blocks = $rec->publishedVersion->blocks;
+        foreach ($blocks as $i => $b) {
+            if ($b['uid'] === 'sv-rec-faq') {
+                $blocks[$i]['html'] = $old;
+            }
+        }
+        $v = $service->saveVersion($rec, $blocks, (array) $rec->publishedVersion->seo, [], null, null);
+        $service->publish($rec->fresh(), $v, null);
+        $kt = Page::where('path', '/kinetoterapie')->first();
+        $blocks = $kt->publishedVersion->blocks;
+        foreach ($blocks as $i => $b) {
+            if ($b['uid'] === 'sv-kt-faq') {
+                $blocks[$i]['html'] = '<p>Text scris de clinică.</p>';
+            }
+        }
+        $v = $service->saveVersion($kt, $blocks, (array) $kt->publishedVersion->seo, [], null, null);
+        $service->publish($kt->fresh(), $v, null);
+
+        $this->assertSame([], RecoveryContent::run(app(PageService::class))['pages']);
+        $this->assertSame($old, collect(Page::where('path', '/recuperare-medicala-mures')->first()->publishedVersion->blocks)->firstWhere('uid', 'sv-rec-faq')['html']);
+        $this->assertSame('<p>Text scris de clinică.</p>', collect(Page::where('path', '/kinetoterapie')->first()->publishedVersion->blocks)->firstWhere('uid', 'sv-kt-faq')['html']);
     }
 
     public function test_page_with_unpublished_draft_is_left_alone(): void

@@ -184,6 +184,7 @@ Confirmate de clinică la 2026-10-25 (PHP 8.3+, SSH/Terminal, Composer, cron); *
   rămâne 100.
 - **De validat (clinică)**: textele sunt informații medicale generale, scrise prudent (planul îl stabilește medicul,
   orientările după operații depind de chirurg); trebuie recitite de medicul de reabilitare medicală al Sevalia.
-- **Neconfirmat**: dacă și în ce condiții se pot folosi bilete de trimitere pentru recuperare/kinetoterapie la
-  Sevalia — pagina nu afirmă nimic, îndrumă pacientul să sune. Tarifele nu apar pe pagini.
+- **Confirmat de clinică (2026-12-08)**: se primesc pacienți cu bilet de trimitere pentru recuperare și
+  kinetoterapie (0.10.3: secțiune dedicată și răspunsul „Da” în întrebările frecvente). **Neconfirmat**: condițiile
+  concrete (actele, numărul de ședințe, termenele) — pagina îndrumă pacientul să sune. Tarifele nu apar pe pagini.
 

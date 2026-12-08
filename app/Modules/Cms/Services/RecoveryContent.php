@@ -12,12 +12,14 @@ use App\Modules\Site\Services\PageCache;
  * (marcate automat ca FAQPage în datele structurate).
  *
  * Reguli: informații generale, aliniate la practica uzuală de reabilitare și la textele existente ale clinicii; fără
- * tarife, fără condiții CAS, fără nume de medici, fără promisiuni de rezultat; planul de recuperare îl stabilește
- * medicul după evaluare (scris explicit pe pagină). De validat de medicul de reabilitare medicală al clinicii
- * (docs/STATUS.md). Se adaugă doar blocuri noi; textele existente nu se modifică.
+ * tarife, fără condiții CAS (clinica a confirmat doar că primește pacienți cu bilet de trimitere), fără nume de
+ * medici, fără promisiuni de rezultat; planul de recuperare îl stabilește medicul după evaluare (scris explicit pe
+ * pagină). De validat de medicul de reabilitare medicală al clinicii (docs/STATUS.md). Se adaugă doar blocuri noi;
+ * textele originale ale paginilor nu se modifică.
  *
- * Idempotent (după uid); o pagină cu ciornă nepublicată nu se atinge. Clasă nouă, încărcată din versiunea care se
- * instalează (migrarea rulează cu codul vechi).
+ * Idempotent (după uid); un bloc propriu rămas exact ca într-o versiune anterioară (PREVIOUS) se actualizează, unul
+ * editat din panou nu. O pagină cu ciornă nepublicată nu se atinge. Clasa se încarcă din versiunea care se instalează
+ * (migrarea rulează cu codul vechi).
  */
 final class RecoveryContent
 {
@@ -26,6 +28,18 @@ final class RecoveryContent
     private const PHONE = '0365 403 001';
 
     private const TEL = '+40365403001';
+
+    /**
+     * Amprentele (md5) versiunilor publicate anterior ale blocurilor care s-au schimbat. Un bloc identic cu o versiune
+     * veche se actualizează; unul modificat din panou rămâne cum l-a lăsat clinica.
+     *
+     * 0.10.2 → 0.10.3: clinica a confirmat (2026-12-08) că primește pacienți cu bilet de trimitere.
+     */
+    private const PREVIOUS = [
+        'sv-rec-intro' => ['0387eb57f8e2beed49fe0543acaff2db'],
+        'sv-rec-faq' => ['a01eef777d1c0a704f529af7e5e99f25'],
+        'sv-kt-faq' => ['2ce07e0ca3648a38b3e2ab2ad66b72e8'],
+    ];
 
     /** @return array{pages: list<string>, skipped: list<string>} */
     public static function run(PageService $pages): array
@@ -44,9 +58,19 @@ final class RecoveryContent
             }
             $version = $page->publishedVersion;
             $blocks = $version->blocks;
+            $byUid = array_column($new, null, 'uid');
+            $updated = false;
+            foreach ($blocks as $i => $b) {
+                $uid = (string) ($b['uid'] ?? '');
+                $html = (string) ($b['html'] ?? '');
+                if (isset($byUid[$uid]) && $html !== $byUid[$uid]['html'] && in_array(md5($html), self::PREVIOUS[$uid] ?? [], true)) {
+                    $blocks[$i]['html'] = $byUid[$uid]['html'];
+                    $updated = true;
+                }
+            }
             $uids = array_column($blocks, 'uid');
             $add = array_values(array_filter($new, fn ($b) => ! in_array($b['uid'], $uids, true)));
-            if ($add === []) {
+            if ($add === [] && ! $updated) {
                 continue;
             }
             // Înaintea secțiunilor automate (terapii, localități) și a banderolei de final, dacă există.
@@ -118,6 +142,9 @@ final class RecoveryContent
             .'<li><b>Afecțiuni reumatologice</b>: artroză (gonartroză, coxartroză), spondilită anchilozantă, poliartrită reumatoidă, în perioadele în care boala permite.</li>'
             .'<li><b>Afecțiuni neurologice</b>: recuperarea după accident vascular cerebral (AVC), neuropatii, boala Parkinson, scleroză multiplă.</li>'
             .'</ul>'
+            .'<h3>Recuperare medicală cu bilet de trimitere</h3>'
+            .'<p>La Sevalia puteți face recuperare medicală și kinetoterapie și cu bilet de trimitere. Înainte de programare, sunați la '.self::call().': '
+            .'vă spunem ce acte trebuie să aduceți și când este disponibil un loc.</p>'
             .'<p>Nu știți dacă afecțiunea dumneavoastră are nevoie de recuperare? Sunați la '.self::call().': vă spunem ce consult este potrivit pentru început.</p>'
         );
     }
@@ -189,7 +216,7 @@ final class RecoveryContent
         return [
             ['Cât durează un program de recuperare medicală?', 'Depinde de afecțiune și de obiective. Medicul stabilește la evaluare numărul de ședințe; frecvent se lucrează în serii de câteva săptămâni, cu 2–5 ședințe pe săptămână, urmate de reevaluare.'],
             ['Am nevoie de consult înainte de ședințele de recuperare?', 'Da. Programul începe cu evaluarea medicului de reabilitare medicală, care stabilește diagnosticul funcțional, procedurile potrivite și eventualele contraindicații.'],
-            ['Pot face recuperare medicală cu bilet de trimitere?', 'Sunați înainte la '.self::PHONE.': vă spunem dacă biletul dumneavoastră poate fi folosit la Sevalia, ce acte sunt necesare și când este disponibil un loc.'],
+            ['Pot face recuperare medicală cu bilet de trimitere?', 'Da, la Sevalia primim pacienți pentru recuperare medicală și cu bilet de trimitere. Sunați înainte la '.self::PHONE.': vă spunem ce acte sunt necesare și când este disponibil un loc.'],
             ['Este dureroasă recuperarea?', 'Exercițiile pot produce un disconfort ușor, mai ales la început, dar nu ar trebui să provoace durere puternică. Spuneți-i terapeutului ce simțiți: intensitatea se adaptează.'],
             ['Care este diferența dintre recuperare medicală, kinetoterapie și fizioterapie?', 'Recuperarea medicală este programul complet, coordonat de medic. Kinetoterapia înseamnă exercițiile terapeutice, iar fizioterapia, procedurile cu agenți fizici (curenți, ultrasunete, laser, câmp magnetic, apă). De obicei se combină.'],
             ['Când pot începe recuperarea după operație?', 'Depinde de intervenție: după unele operații mobilizarea începe din primele zile, după altele se așteaptă indicația chirurgului. Aduceți biletul de externare la consult, ca medicul să respecte restricțiile recomandate.'],
@@ -217,7 +244,7 @@ final class RecoveryContent
     {
         return [
             ['Cât costă o ședință de kinetoterapie în Târgu Mureș?', 'Tariful depinde de procedurile din planul dumneavoastră și de durata ședinței. Tarifele actuale vi le spunem la '.self::PHONE.' sau la recepție.'],
-            ['Pot face kinetoterapie cu bilet de trimitere?', 'Sunați înainte la '.self::PHONE.': vă spunem dacă biletul dumneavoastră poate fi folosit la Sevalia, ce acte sunt necesare și când este disponibil un loc.'],
+            ['Pot face kinetoterapie cu bilet de trimitere?', 'Da, la Sevalia puteți face kinetoterapie și cu bilet de trimitere. Sunați înainte la '.self::PHONE.': vă spunem ce acte sunt necesare și când este disponibil un loc.'],
             ['Faceți kinetoterapie pentru copii?', 'Da, kinetoterapia pediatrică are programe adaptate vârstei: postură, scolioză, picior plat, dezvoltare motorie, echilibru și coordonare. Pentru vârsta copilului și programul potrivit, sunați la '.self::PHONE.'.'],
             ['Câte ședințe de kinetoterapie sunt necesare?', 'Numărul se stabilește la evaluare, în funcție de afecțiune și de obiective. Progresul se urmărește pe parcurs și se reevaluează la finalul seriei.'],
             ['Ce îmbrăcăminte port la kinetoterapie?', 'Haine comode, care permit mișcarea, și încălțăminte sport. Pentru genunchi sau șold sunt utili pantalonii scurți.'],
