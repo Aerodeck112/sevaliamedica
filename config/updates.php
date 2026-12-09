@@ -56,6 +56,15 @@ return [
     // Plafon pentru spațiul liber raportat (octeți), când cota contului cPanel e mai mică decât discul.
     'disk_free_cap' => (int) env('SEVALIA_DISK_FREE_CAP', 0),
 
+    // Canalul de actualizări „la un clic”: release-urile GitHub ale depozitului (pachete semnate de workflow-ul
+    // release.yml). Pachetul este verificat oricum prin semnătură; canalul doar îl transportă.
+    'channel' => [
+        'enabled' => (bool) env('SEVALIA_UPDATE_CHANNEL', true),
+        'repository' => env('SEVALIA_UPDATE_REPO', 'aerodeck112/sevaliamedica'),
+        // Doar pentru depozit privat: token GitHub cu drept de citire a conținutului.
+        'token' => env('SEVALIA_UPDATE_TOKEN'),
+    ],
+
     // Câte versiuni anterioare se păstrează în releases/ pentru revenire.
     'keep_releases' => 3,
 

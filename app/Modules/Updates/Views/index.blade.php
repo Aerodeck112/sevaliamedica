@@ -15,6 +15,35 @@
         </div>
     @endif
 
+    @if ($channel && ! $active)
+        <x-panou.panel :title="$available ? 'Versiune nouă disponibilă: '.$available['version'] : 'Actualizări'" class="update-offer">
+            @if ($available)
+                <p>Aveți versiunea <strong class="num">{{ $current }}</strong>. Versiunea <strong class="num">{{ $available['version'] }}</strong> este gata de instalare
+                    @if ($available['published_at']) (publicată {{ \Carbon\Carbon::parse($available['published_at'])->timezone(config('app.timezone'))->format('d.m.Y H:i') }})@endif.</p>
+                @if (trim($available['notes']) !== '')
+                    <details class="update-offer__notes" open><summary>Ce se schimbă</summary><div class="update-notes">{{ $available['notes'] }}</div></details>
+                @endif
+                <form method="post" action="{{ route('panou.updates.install-latest') }}" data-confirm="Instalez versiunea {{ $available['version'] }}? Siteul și panoul intră în mentenanță câteva minute; se face automat backup verificat al bazei de date înainte de orice modificare." class="update-offer__form">
+                    @csrf
+                    <input type="hidden" name="version" value="{{ $available['version'] }}">
+                    <button class="btn btn--primary" type="submit"><x-panou.icon name="upload" />Instalează versiunea {{ $available['version'] }}</button>
+                    <span class="small muted">Pachetul se descarcă, i se verifică semnătura digitală și apoi se instalează automat. Nu închideți pagina până la final.</span>
+                </form>
+            @else
+                <p>Aveți cea mai nouă versiune (<strong class="num">{{ $current }}</strong>).
+                    @if ($channelStatus['checked_at']) <span class="small muted">Verificat {{ \Carbon\Carbon::parse($channelStatus['checked_at'])->timezone(config('app.timezone'))->format('d.m.Y H:i') }}.</span>@endif
+                </p>
+                @if ($channelStatus['error'])
+                    <div class="alert alert--warn"><x-panou.icon name="warn" /><div>Ultima verificare a eșuat: {{ $channelStatus['error'] }}</div></div>
+                @endif
+            @endif
+            <form method="post" action="{{ route('panou.updates.check') }}">
+                @csrf
+                <button class="btn" type="submit"><x-panou.icon name="refresh" />Verifică acum</button>
+            </form>
+        </x-panou.panel>
+    @endif
+
     <div class="grid grid--2">
         <x-panou.panel title="Versiunea curentă">
             <dl class="facts">

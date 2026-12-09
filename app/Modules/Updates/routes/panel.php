@@ -7,6 +7,9 @@ Route::middleware('permission:updates.manage')->prefix('actualizari')->name('upd
     Route::get('/', [UpdateController::class, 'index'])->name('index');
     Route::get('mediu', [UpdateController::class, 'environment'])->name('environment');
     Route::post('/', [UpdateController::class, 'upload'])->middleware('reauth')->name('upload');
+    Route::post('verifica', [UpdateController::class, 'check'])->name('check');
+    // Un clic: descarcă pachetul semnat din canal, îl verifică și pornește instalarea.
+    Route::post('instaleaza-ultima', [UpdateController::class, 'installLatest'])->middleware('reauth')->name('install-latest');
     Route::get('{uuid}', [UpdateController::class, 'show'])->whereUuid('uuid')->name('show');
     Route::post('{uuid}/porneste', [UpdateController::class, 'start'])->whereUuid('uuid')->middleware('reauth')->name('start');
     // Continuarea unei actualizări deja autorizate nu cere o nouă reconfirmare (pașii pot dura peste 10 minute).

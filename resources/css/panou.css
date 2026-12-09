@@ -1205,3 +1205,10 @@ body.auth {
     }
 }
 
+
+/* Actualizare la un clic */
+.update-offer { margin-bottom: 1.25rem; }
+.update-offer__notes { margin: .75rem 0 1rem; }
+.update-offer__notes summary { cursor: pointer; font-weight: 600; }
+.update-notes { white-space: pre-wrap; font-size: .9rem; max-height: 22rem; overflow: auto; margin-top: .5rem; }
+.update-offer__form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: .75rem; }
