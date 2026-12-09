@@ -213,3 +213,14 @@ Confirmate de clinică la 2026-10-25 (PHP 8.3+, SSH/Terminal, Composer, cron); *
 - **Blocat (clinică)**: secretul `SEVALIA_FRAZA` în GitHub → Settings → Secrets and variables → Actions, pentru
   workflow-ul care va construi și semna release-urile (de adăugat după configurarea secretului).
 
+## Sâncraiu de Mureș: personal și program (0.10.6)
+
+- Implementat: `App\Modules\Cms\Services\SancraiuStaff` — numele „dr. Tovissi Gabriella” (confirmat de clinică la
+  2026-12-09) în pagini și fișe; fișele de personal pentru medicul de familie și psiholog, legate de locația Sâncraiu,
+  cu programul de cabinet din `SancraiuPage::SCHEDULE`.
+- Corectat: `TeamBlock` dădea unei persoane noi fotografia cardului copiat; acum folosește
+  `/images/echipa-fara-fotografie.svg`.
+- **Blocat de date (clinică)**: fotografiile celor două persoane; gradul profesional al medicului (pe site apare doar
+  „medic de familie”). Programarea online le oferă ore doar pentru serviciile din catalog marcate „programare online”
+  pentru medicină de familie / psihologie (durata serviciului o stabilește clinica).
+

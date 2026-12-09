@@ -20,7 +20,7 @@ Texte pentru Google Business Profile (business.google.com → „Adaugă o aface
 
 ## Programul pe persoane (pentru postări și pentru recepție)
 
-- **Dr. Tovissi Gabriela — medic de familie** (cabinet / teren): luni 08:30–13:30 / 13:30–14:30; marți 15:00–21:00 /
+- **Dr. Tovissi Gabriella — medic de familie** (cabinet / teren): luni 08:30–13:30 / 13:30–14:30; marți 15:00–21:00 /
   14:00–15:00; miercuri 08:30–14:30 / 07:30–08:30; joi 13:00–20:00 / 12:00–13:00; vineri 08:30–14:30 / 07:30–08:30.
 - **Psiholog Godan Ioana**: luni 14:00–21:00; marți 08:30–14:30; miercuri 15:00–21:00; joi 08:30–12:30;
   vineri 15:00–19:00.
@@ -47,7 +47,7 @@ Programul din Google este programul cabinetului (orele în care e cineva la cabi
 ## Prima postare în Google (tip „Noutăți”, buton „Sunați”)
 
 > Sevalia Medica s-a deschis în Sâncraiu de Mureș! De pe 8 decembrie vă așteptăm pe strada Principală nr. 98, la
-> giratoriu, cu medicină de familie (dr. Tovissi Gabriela) și consiliere psihologică (psiholog Godan Ioana). Programări la 0759 023 105 sau la giratoriu@sevalia.ro.
+> giratoriu, cu medicină de familie (dr. Tovissi Gabriella) și consiliere psihologică (psiholog Godan Ioana). Programări la 0759 023 105 sau la giratoriu@sevalia.ro.
 
 ## Atribute recomandate (doar cele adevărate)
 

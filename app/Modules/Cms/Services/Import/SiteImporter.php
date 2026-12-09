@@ -17,8 +17,9 @@ use App\Modules\Cms\Services\Html\StructureSanitizer;
 use App\Modules\Cms\Services\HubLaunch;
 use App\Modules\Cms\Services\MediaLibrary;
 use App\Modules\Cms\Services\PageService;
-use App\Modules\Cms\Services\SancraiuLaunch;
 use App\Modules\Cms\Services\RecoveryContent;
+use App\Modules\Cms\Services\SancraiuLaunch;
+use App\Modules\Cms\Services\SancraiuStaff;
 use App\Modules\Cms\Services\SeoLaunch;
 use App\Modules\Cms\Services\SiteFixes;
 use Carbon\Carbon;
@@ -123,6 +124,7 @@ class SiteImporter
         // Auditul din 2026-11 (H1, corecturi, titluri, pagini lipsă, locații, meniu) — și la o instalare nouă.
         $this->report['audit_2026_11'] = SiteFixes::run(app(PageService::class));
         $this->report['locatie_sancraiu'] = SancraiuLaunch::run(app(PageService::class));
+        $this->report['personal_sancraiu'] = SancraiuStaff::run(app(PageService::class));
         $this->report['sevalia_hub'] = HubLaunch::run(app(PageService::class));
         $this->report['seo_100'] = SeoLaunch::run(app(PageService::class));
         $this->report['continut_recuperare'] = RecoveryContent::run(app(PageService::class));

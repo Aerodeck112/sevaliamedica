@@ -7,7 +7,9 @@ use App\Modules\Cms\Models\MenuItem;
 use App\Modules\Cms\Models\Page;
 use App\Modules\Cms\Services\PageService;
 use App\Modules\Cms\Services\SancraiuLaunch;
+use App\Modules\Cms\Services\SancraiuPage;
 use App\Modules\Cms\Services\SiteFixes;
+use App\Modules\Identity\Roles;
 use App\Modules\Marketing\Services\PageAnalyzer;
 use App\Modules\Site\Services\Announcement;
 use Database\Seeders\ClinicPublicDataSeeder;
@@ -61,7 +63,7 @@ class SancraiuLaunchTest extends TestCase
         $this->assertStringContainsString('aceeași grijă cu care v-am obișnuit la Sevalia', $html);
         $this->assertStringContainsString('pediatrie, cardiologie pediatrică, neurologie și psihiatrie', $html);
         // Programul: medicul de familie (cabinet + teren) și psihologul.
-        $this->assertStringContainsString('Dr. Tovissi Gabriela — medic de familie', $html);
+        $this->assertStringContainsString('Dr. Tovissi Gabriella — medic de familie', $html);
         $this->assertStringContainsString('<th scope="row">Marți</th><td>15:00 – 21:00</td><td>14:00 – 15:00</td>', $html);
         $this->assertStringContainsString('Godan Ioana — psiholog', $html);
         // Harta arată punctul exact de la giratoriu (str. Principală nr. 98), nu satul Nazna.
@@ -90,7 +92,7 @@ class SancraiuLaunchTest extends TestCase
 
     public function test_announcement_is_editable_from_site_settings(): void
     {
-        $this->actingAsRole(\App\Modules\Identity\Roles::EDITOR_SITE);
+        $this->actingAsRole(Roles::EDITOR_SITE);
         $this->get(route('panou.cms.settings.edit'))->assertOk()->assertSee('Anunț pe site');
         $this->put(route('panou.cms.settings.update'), ['announcement' => ['active' => 1, 'title' => 'Program de sărbători', 'text' => 'Între 24 și 26 decembrie cabinetele sunt închise.', 'link' => '/locatii', 'button' => 'Detalii', 'until' => '2027-01-05']])
             ->assertSessionHasNoErrors();
@@ -106,21 +108,21 @@ class SancraiuLaunchTest extends TestCase
         $page = Page::where('path', SancraiuLaunch::PATH)->firstOrFail();
         // Starea din 0.9.11: textul vechi, nota versiunii automate, locația fără program.
         $v = $service->saveVersion($page, [['uid' => 'v', 'type' => 'html', 'label' => 'T', 'hidden' => false, 'html' => '<section><h1>Medicină de familie în Sâncraiu de Mureș</h1><p>chiar la giratoriu</p></section>']],
-            ['title' => 'Medicină de familie Sâncraiu de Mureș | Sevalia Medica'], [], null, null, \App\Modules\Cms\Services\SancraiuPage::NOTE);
+            ['title' => 'Medicină de familie Sâncraiu de Mureș | Sevalia Medica'], [], null, null, SancraiuPage::NOTE);
         $service->publish($page->fresh(), $v, null);
         Location::where('slug', 'sancraiu-de-mures')->update(['opening_hours' => null]);
 
-        $result = \App\Modules\Cms\Services\SancraiuPage::refresh($service);
+        $result = SancraiuPage::refresh($service);
         $this->assertTrue($result['page']);
         $this->assertTrue($result['location']);
-        $this->get(SancraiuLaunch::PATH)->assertSee('Dr. Tovissi Gabriela')->assertDontSee('chiar la giratoriu')
+        $this->get(SancraiuLaunch::PATH)->assertSee('Dr. Tovissi Gabriella')->assertDontSee('chiar la giratoriu')
             ->assertSee('<title>Medicină de familie și psihologie Sâncraiu de Mureș | Sevalia</title>', false);
-        $this->assertFalse(\App\Modules\Cms\Services\SancraiuPage::refresh($service)['page'], 'a doua oară nu mai schimbă nimic');
+        $this->assertFalse(SancraiuPage::refresh($service)['page'], 'a doua oară nu mai schimbă nimic');
 
         // O pagină editată din CMS (altă notă) nu se suprascrie.
         $v = $service->saveVersion($page->fresh(), [['uid' => 'e', 'type' => 'html', 'label' => 'T', 'hidden' => false, 'html' => '<section><h1>Text scris de clinică</h1></section>']], [], [], null, null, 'editat');
         $service->publish($page->fresh(), $v, null);
-        \App\Modules\Cms\Services\SancraiuPage::refresh($service);
+        SancraiuPage::refresh($service);
         $this->get(SancraiuLaunch::PATH)->assertSee('Text scris de clinică');
     }
 }

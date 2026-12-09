@@ -77,9 +77,9 @@ class TeamBlock
                 $clone = $template->cloneNode(true);
                 $start = $maxRow + 1 + intdiv($i, 2) * 6;
                 [$c1, $c2] = $i % 2 === 0 ? [1, 7] : [7, 13];
-                $style = trim((string) preg_replace('/grid-area:[^;]+;?/', '', $clone->getAttribute('style')), " ;");
+                $style = trim((string) preg_replace('/grid-area:[^;]+;?/', '', $clone->getAttribute('style')), ' ;');
                 $clone->setAttribute('style', ($style !== '' ? $style.'; ' : '')."grid-area: $start / $c1 / ".($start + 5)." / $c2;");
-                self::fill($xp, $clone, $member);
+                self::fill($xp, $clone, $member, true);
                 $grid->appendChild($clone);
             }
             if ($new->isNotEmpty()) {
@@ -117,7 +117,10 @@ class TeamBlock
         return [0];
     }
 
-    private static function fill(DOMXPath $xp, DOMElement $item, StaffMember $member): void
+    /** Imaginea pentru o persoană adăugată fără fotografie: simbolul Sevalia, ca în original (niciodată fotografia altcuiva). */
+    public const NO_PHOTO = '/images/echipa-fara-fotografie.svg';
+
+    private static function fill(DOMXPath $xp, DOMElement $item, StaffMember $member, bool $isNew = false): void
     {
         if ($h4 = $xp->query('.//h4', $item)->item(0)) {
             self::setDeepText($h4, $member->display_name);
@@ -129,6 +132,12 @@ class TeamBlock
         if ($img instanceof DOMElement && $member->photo_media_id && ($media = Media::find($member->photo_media_id))) {
             $img->setAttribute('data-cms-media', (string) $media->id);
             $img->setAttribute('src', $media->url());
+            $img->setAttribute('alt', $member->display_name);
+        } elseif ($img instanceof DOMElement && $isNew) {
+            // Cardul nou e o copie a altui card: fără fotografie proprie, nu păstrăm fotografia celuilalt medic.
+            $img->removeAttribute('data-cms-media');
+            $img->removeAttribute('srcset');
+            $img->setAttribute('src', self::NO_PHOTO);
             $img->setAttribute('alt', $member->display_name);
         } elseif ($img instanceof DOMElement && $img->getAttribute('alt') === '') {
             $img->setAttribute('alt', $member->display_name);

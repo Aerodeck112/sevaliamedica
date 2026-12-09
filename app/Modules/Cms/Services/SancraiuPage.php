@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 
 /**
  * Conținutul paginii Sevalia Sâncraiu de Mureș și programul locației, confirmate de clinică la 2026-12-07
- * (dr. Tovissi Gabriela — medic de familie, cabinet și teren; psiholog Godan Ioana).
+ * (dr. Tovissi Gabriella — medic de familie, cabinet și teren; psiholog Godan Ioana).
  *
  * Clasă separată de SancraiuLaunch: migrarea care actualizează o instalare ce are deja pagina (0.9.11) rulează cu
  * codul vechi, unde SancraiuLaunch este încă versiunea veche; această clasă nu există acolo și se încarcă din
@@ -84,7 +84,7 @@ final class SancraiuPage
         return [
             'title' => 'Medicină de familie și psihologie Sâncraiu de Mureș | Sevalia',
             'og_title' => 'Medicină de familie & Consiliere Psihologică în Sâncraiu de Mureș',
-            'description' => 'Sevalia Sâncraiu de Mureș: medicină de familie (dr. Tovissi Gabriela) și consiliere psihologică, str. Principală nr. 98, la giratoriu.',
+            'description' => 'Sevalia Sâncraiu de Mureș: medicină de familie (dr. Tovissi Gabriella) și consiliere psihologică, str. Principală nr. 98, la giratoriu.',
             'keywords' => 'medic de familie Sâncraiu de Mureș, medicină de familie Sâncraiu de Mureș, psiholog Sâncraiu de Mureș, cabinet medical Sâncraiu de Mureș, Sevalia Sâncraiu',
             'noindex' => false,
         ];
@@ -112,7 +112,7 @@ final class SancraiuPage
                 .'<h2 class="h3"><i class="fa fa-stethoscope fa-fw me-2"></i>Medicină de familie</h2>'
                 .'<p>La Sevalia Sâncraiu de Mureș, medicul de familie este primul medic la care puteți apela când apare o problemă de sănătate. Consultă atât copii, cât și adulți, evaluează afecțiunile acute și le monitorizează pe cele de durată. Când este nevoie, vă îndrumă către specialistul potrivit.</p>'
                 .'<p>Pentru consultații de reumatologie, reabilitare medicală, medicină internă, pediatrie, cardiologie pediatrică, neurologie și psihiatrie, vă așteptăm în <a href="/locatii">locațiile Sevalia din Târgu Mureș</a>.</p>'
-                .'<p class="small"><strong>Medic de familie:</strong> dr. Tovissi Gabriela</p>'
+                .'<p class="small"><strong>Medic de familie:</strong> dr. Tovissi Gabriella</p>'
                 .'</div></div>'
                 .'<div class="col-lg-6 pb24 o_colored_level"><div class="h-100 p-4 rounded border">'
                 .'<h2 class="h3"><i class="fa fa-comments fa-fw me-2"></i>Consiliere psihologică</h2>'
@@ -154,7 +154,7 @@ final class SancraiuPage
 
     /** Programul confirmat de clinică (2026-12-07): medicul de familie (cabinet și teren) și psihologul. */
     public const SCHEDULE = [
-        'doctor' => ['name' => 'Dr. Tovissi Gabriela', 'role' => 'medic de familie', 'days' => [
+        'doctor' => ['name' => 'Dr. Tovissi Gabriella', 'role' => 'medic de familie', 'days' => [
             'Luni' => ['08:30 – 13:30', '13:30 – 14:30'], 'Marți' => ['15:00 – 21:00', '14:00 – 15:00'], 'Miercuri' => ['08:30 – 14:30', '07:30 – 08:30'],
             'Joi' => ['13:00 – 20:00', '12:00 – 13:00'], 'Vineri' => ['08:30 – 14:30', '07:30 – 08:30']]],
         'psychologist' => ['name' => 'Godan Ioana', 'role' => 'psiholog', 'days' => [
@@ -207,5 +207,4 @@ final class SancraiuPage
     {
         return '<section class="s_text_block pt48 pb24 o_colored_level" data-snippet="s_text_block"><div class="s_allow_columns container">'.$inner.'</div></section>';
     }
-
 }

@@ -3,6 +3,20 @@
 Formatul: o secțiune `## [versiune] — dată` pentru fiecare release. Textul secțiunii este inclus în pachetul de
 actualizare și afișat administratorului înainte de instalare.
 
+## [0.10.6] — 2026-12-09
+
+Se poate instala direct peste 0.9.1 – 0.10.5 (semnat cu cheia `3579dcd25cf84891`).
+
+**Sâncraiu de Mureș: numele medicului și medicii la programare.**
+
+- Numele corect al medicului de familie este **dr. Tovissi Gabriella** (cu doi „l”): corectat pe pagina locației, în
+  descrierea pentru Google și oriunde mai apărea pe site.
+- Dr. Tovissi Gabriella (medic de familie) și Godan Ioana (psiholog) apar în Clinică → Personal, la locația
+  Sâncraiu de Mureș: în lista „Medic” a formularului de programare, în programarea online și în calendarul recepției,
+  cu programul de cabinet confirmat (orele pe teren nu se oferă la programare). Apar și în secțiunea „Echipa”.
+- Echipa: o persoană nouă fără fotografie apare cu simbolul Sevalia; înainte, cardul ei prelua din greșeală
+  fotografia altui medic. Fotografiile se adaugă din Clinică → Personal.
+
 ## [0.10.5] — 2026-12-09
 
 Se poate instala direct peste 0.9.1 – 0.10.4 (semnat cu cheia `3579dcd25cf84891`).
