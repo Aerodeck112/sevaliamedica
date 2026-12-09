@@ -2,8 +2,10 @@
 
 namespace App\Modules\Clinic\Models;
 
+use App\Modules\Cms\Models\Media;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -14,6 +16,11 @@ class Location extends Model
     protected function casts(): array
     {
         return ['opening_hours' => 'array', 'is_active' => 'boolean', 'latitude' => 'float', 'longitude' => 'float'];
+    }
+
+    public function photo(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'photo_media_id');
     }
 
     public function rooms(): HasMany

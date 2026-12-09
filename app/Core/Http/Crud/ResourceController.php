@@ -4,6 +4,7 @@ namespace App\Core\Http\Crud;
 
 use App\Core\Audit\Audit;
 use App\Http\Controllers\Controller;
+use App\Modules\Cms\Services\MediaLibrary;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\QueryException;
@@ -157,8 +158,27 @@ abstract class ResourceController extends Controller
             if ($field->type === 'checkbox') {
                 $rules[$field->name] = ['boolean'];
             }
+            if ($field->type === 'image') {
+                // Coloana (ID media) nu vine din formular: se setează doar din fișierul încărcat sau din „elimină”.
+                unset($rules[$field->name]);
+                $rules[$field->name.'_file'] = ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:10240'];
+                $rules[$field->name.'_remove'] = ['nullable', 'boolean'];
+            }
         }
         $data = $request->validate($rules);
+        foreach ($this->fields() as $field) {
+            if ($field->type !== 'image') {
+                continue;
+            }
+            $file = $request->file($field->name.'_file');
+            if ($file) {
+                $alt = trim((string) ($data['name'] ?? $model->name ?? ''));
+                $data[$field->name] = app(MediaLibrary::class)->upload($file, $alt !== '' ? $alt : null)->id;
+            } elseif (! empty($data[$field->name.'_remove'])) {
+                $data[$field->name] = null;
+            }
+            unset($data[$field->name.'_file'], $data[$field->name.'_remove']);
+        }
 
         DB::transaction(function () use ($data, $model) {
             $data = $this->prepare($data, $model->exists ? $model : null);

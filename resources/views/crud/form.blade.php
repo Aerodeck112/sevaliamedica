@@ -4,7 +4,7 @@
     <x-panou.page-head :title="$model->exists ? ($model->name ?? $model->display_name ?? $titles['singular']) : $titles['new']"
         :crumbs="[$titles['plural'] => route($routeBase.'.index'), ($model->exists ? 'Editare' : 'Adăugare') => null]" />
     <x-panou.panel>
-        <form method="post" action="{{ $model->exists ? route($routeBase.'.update', $model->id) : route($routeBase.'.store') }}">
+        <form method="post" action="{{ $model->exists ? route($routeBase.'.update', $model->id) : route($routeBase.'.store') }}" @if (collect($fields)->contains(fn ($f) => $f->type === 'image')) enctype="multipart/form-data" @endif>
             @csrf
             @if ($model->exists) @method('put') @endif
             <div class="form-grid">
@@ -20,6 +20,20 @@
                             </div>
                             @if ($f->hint)<span class="field__hint">{{ $f->hint }}</span>@endif
                         </fieldset>
+                    @elseif ($f->type === 'image')
+                        @php $img = $model->{$f->name} ? \App\Modules\Cms\Models\Media::find($model->{$f->name}) : null; $fid = 'f_'.$f->name; @endphp
+                        <div class="field field--full crud-image">
+                            <label class="field__label" for="{{ $fid }}">{{ $f->label }}</label>
+                            @if ($img)
+                                <div class="crud-image__current">
+                                    <img src="{{ $img->bestUrl(640) }}" alt="{{ $img->alt ?? '' }}" loading="lazy">
+                                    <label class="check"><input type="checkbox" name="{{ $f->name }}_remove" value="1"><span>Elimină fotografia</span></label>
+                                </div>
+                            @endif
+                            <input id="{{ $fid }}" type="file" name="{{ $f->name }}_file" accept="image/jpeg,image/png,image/webp" @if ($f->hint) aria-describedby="{{ $fid }}_h" @endif @error($f->name.'_file') aria-invalid="true" @enderror>
+                            @if ($f->hint)<span class="field__hint" id="{{ $fid }}_h">{{ $img ? 'Alegeți un fișier doar dacă vreți să o înlocuiți. ' : '' }}{{ $f->hint }}</span>@endif
+                            @error($f->name.'_file')<span class="field__error">{{ $message }}</span>@enderror
+                        </div>
                     @elseif ($f->type === 'hours')
                         @include('crud.hours', ['field' => $f, 'value' => old($f->name, $model->{$f->name} ?? [])])
                     @else

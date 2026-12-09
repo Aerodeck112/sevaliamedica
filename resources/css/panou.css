@@ -1212,3 +1212,7 @@ body.auth {
 .update-offer__notes summary { cursor: pointer; font-weight: 600; }
 .update-notes { white-space: pre-wrap; font-size: .9rem; max-height: 22rem; overflow: auto; margin-top: .5rem; }
 .update-offer__form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: .75rem; }
+
+/* Câmp de imagine în formularele de nomenclator (ex. fotografia locației) */
+.crud-image__current { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin-bottom: .6rem; }
+.crud-image__current img { width: 240px; max-width: 100%; height: 150px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border, #dfe7e7); }

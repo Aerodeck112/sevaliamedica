@@ -818,3 +818,6 @@ body.sv-menu-open .sv-assist { display: none !important; }
 .sv-steps li { counter-increment: pas; position: relative; padding-left: 2.6rem; margin-bottom: 1rem; }
 .sv-steps li::before { content: counter(pas); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #006f75; color: #fff; font-weight: 600; display: flex; align-items: center; justify-content: center; }
 .sv-ghid.s_faq_collapse .card { margin-bottom: .5rem; border: 1px solid #d6ecec; }
+
+/* Fotografia locației în fișa de pe hartă */
+.sv-hubmap__photo { display: block; width: calc(100% + 2.2rem); max-width: none; height: 150px; object-fit: cover; margin: -1rem -1.1rem .8rem; border-radius: 9px 9px 0 0; background: #e6f4f4; }

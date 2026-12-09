@@ -53,6 +53,8 @@ class LocationController extends ResourceController
                 ->options(fn () => Specialty::active()->pluck('name', 'id')->all()),
             Field::make('site_path', 'Pagina locației pe site')->rules(['nullable', 'string', 'max:190', 'regex:~^/[^\s]*$~'])->hint('Ex. /medicina-de-familie-band-mures'),
             Field::make('site_summary', 'Rezumat pe site')->rules('nullable|string|max:190')->hint('Ex. „Medicină de familie și centru de permanență”.'),
+            Field::make('photo_media_id', 'Fotografie a locației', 'image')
+                ->hint('Apare în fișa locației de pe harta județului. O fotografie reală a clădirii sau a intrării, orientată pe orizontală (JPG, PNG sau WebP, max. 10 MB). Datele de localizare din fișier se elimină automat.'),
             Field::make('cas_work_point_code', 'Cod punct de lucru CAS')->rules('nullable|string|max:40')->hint('Doar dacă punctul de lucru este contractat; din contract.'),
             Field::make('sort', 'Ordine', 'number')->rules('nullable|integer|min:0|max:999'),
             Field::make('is_active', 'Activă', 'checkbox')->list(),

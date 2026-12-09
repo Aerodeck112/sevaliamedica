@@ -3,6 +3,19 @@
 Formatul: o secțiune `## [versiune] — dată` pentru fiecare release. Textul secțiunii este inclus în pachetul de
 actualizare și afișat administratorului înainte de instalare.
 
+## [0.10.5] — 2026-12-09
+
+Se poate instala direct peste 0.9.1 – 0.10.4 (semnat cu cheia `3579dcd25cf84891`).
+
+**Fotografii pe harta județului și pregătirea actualizărilor la un clic.**
+
+- Clinică → Locații: câmp nou „Fotografie a locației”. Fotografia apare în fișa locației de pe harta interactivă
+  (/zona-mures și paginile comunelor). Se acceptă JPG, PNG și WebP; imaginea este reencodată, iar datele de
+  localizare și celelalte metadate din fișier se elimină.
+- Actualizări: panoul poate afișa „Versiune nouă disponibilă” și instala pachetul semnat cu un clic (descărcare,
+  verificarea semnăturii, backup, instalare), cu verificare automată zilnică. Butonul apare după ce versiunile încep
+  să fie publicate automat pe GitHub; până atunci încărcarea manuală rămâne disponibilă.
+
 ## [0.10.4] — 2026-12-08
 
 Se poate instala direct peste 0.9.1 – 0.10.3 (semnat cu cheia `3579dcd25cf84891`).

@@ -60,7 +60,8 @@ final class MuresArea
             return $this->network = [];
         }
         $list = [];
-        foreach (Location::active()->with('specialties')->get() as $loc) {
+        $photos = Schema::hasColumn('locations', 'photo_media_id');
+        foreach (Location::active()->with($photos ? ['specialties', 'photo'] : ['specialties'])->get() as $loc) {
             if (! $loc->hasCoordinates()) {
                 continue;
             }
@@ -76,6 +77,7 @@ final class MuresArea
                 'url' => $loc->site_path,
                 'summary' => $loc->site_summary,
                 'specialties' => $loc->specialties->where('is_active', true)->map(fn ($s) => ['slug' => $s->slug, 'name' => $s->name, 'url' => $s->site_path])->values()->all(),
+                'photo' => $photos && $loc->photo && $loc->photo->isImage() ? $loc->photo->bestUrl(640) : null,
             ];
         }
 
@@ -235,6 +237,7 @@ final class MuresArea
                 'slug' => $l['slug'], 'name' => $l['short'], 'x' => $x, 'y' => $y, 'lat' => $l['lat'], 'lon' => $l['lon'],
                 'address' => $l['address'], 'phone' => $l['phone'], 'url' => $l['url'], 'summary' => $l['summary'],
                 'specialties' => array_column($l['specialties'], 'name'),
+                'photo' => $l['photo'] ?? null,
             ];
         }
 

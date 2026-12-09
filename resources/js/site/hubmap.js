@@ -40,7 +40,8 @@ function locationCard(loc, extra = '') {
     const name = loc.url ? `<a href="${escapeHtml(loc.url)}">Sevalia ${escapeHtml(loc.name)}</a>` : `Sevalia ${escapeHtml(loc.name)}`;
     const specs = loc.specialties?.length ? `<p class="sv-hubmap__specs">${loc.specialties.map(escapeHtml).join(' · ')}</p>` : '';
     const phone = loc.phone ? `<p><a class="sv-hubmap__call" href="tel:${tel(loc.phone)}">Sună: ${escapeHtml(loc.phone)}</a></p>` : '';
-    return `<p class="sv-hubmap__card-title">${name}</p>${extra}<p class="sv-hubmap__addr">${escapeHtml(loc.address)}</p>${specs}${phone}`;
+    const photo = loc.photo ? `<img class="sv-hubmap__photo" src="${escapeHtml(loc.photo)}" alt="Sevalia ${escapeHtml(loc.name)}" loading="lazy" decoding="async">` : '';
+    return `${photo}<p class="sv-hubmap__card-title">${name}</p>${extra}<p class="sv-hubmap__addr">${escapeHtml(loc.address)}</p>${specs}${phone}`;
 }
 
 function draw(root, data) {

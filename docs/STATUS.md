@@ -198,3 +198,18 @@ Confirmate de clinică la 2026-10-25 (PHP 8.3+, SSH/Terminal, Composer, cron); *
 - **De făcut (clinică, după instalare)**: în Search Console — retrimiterea sitemapului `https://sevalia.ro/sitemap.xml`
   și „Validați remedierea” la motivele de neindexare; reindexarea durează zile–săptămâni.
 
+## Fotografii ale locațiilor pe hartă (0.10.5)
+
+- Implementat: `locations.photo_media_id`, câmpul „Fotografie a locației” (tip `image` în nomenclatoare,
+  `ResourceController`), fotografia în fișa locației pe harta interactivă (`hubmap.js`).
+- **Blocat de date (clinică)**: nu există fotografii reale ale clădirilor în arhivă (doar hărți de traseu, imagini de
+  stoc și ilustrații); fotografiile se încarcă din panou pentru Unirii, Maurer, Band și Sâncraiu de Mureș.
+
+## Actualizări la un clic (în lucru)
+
+- Implementat: `App\Modules\Updates\Channel\UpdateChannel` (release-uri GitHub, verificare zilnică, descărcare
+  limitată la gazdele GitHub), butonul „Instalează versiunea X” cu reconfirmarea parolei; semnătura se verifică la fel
+  ca la încărcarea manuală.
+- **Blocat (clinică)**: secretul `SEVALIA_FRAZA` în GitHub → Settings → Secrets and variables → Actions, pentru
+  workflow-ul care va construi și semna release-urile (de adăugat după configurarea secretului).
+
