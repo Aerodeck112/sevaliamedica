@@ -7,7 +7,7 @@
         "dev": "vite"
     },
     "devDependencies": {
-        "@fontsource/manrope": "^5.3.0",
+        "@fontsource/manrope": "^5.3.2",
         "@fontsource/montserrat": "^5.3.0",
         "laravel-vite-plugin": "^3.1",
         "purgecss": "^7.0.2",
