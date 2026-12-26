@@ -1,13 +1,19 @@
 <?php
 
+use App\Core\Http\Middleware\CanonicalHost;
 use App\Core\Http\Middleware\EnsurePanelAccess;
 use App\Core\Http\Middleware\RequireReauthentication;
 use App\Core\Http\Middleware\SecurityHeaders;
+use App\Core\Security\PermissionUpgrade;
+use App\Core\Support\Htaccess;
+use App\Support\Vitim;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Spatie\Permission\Middleware\PermissionMiddleware;
+use Spatie\Permission\Middleware\RoleMiddleware;
 
 $app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -26,25 +32,28 @@ $app = Application::configure(basePath: dirname(__DIR__))
         $schedule->command('queue:prune-failed --hours=720')->daily();
         $schedule->command('auth:clear-resets')->hourly();
         // După o actualizare: permisiunile modulelor noi (o dată pe versiune, fără a reface acordările retrase).
-        $schedule->call(fn () => app(\App\Core\Security\PermissionUpgrade::class)->runIfVersionChanged())
+        $schedule->call(fn () => app(PermissionUpgrade::class)->runIfVersionChanged())
             ->everyMinute()->name('permisiuni-dupa-actualizare')->withoutOverlapping(5);
         // public_html/.htaccess trebuie să conțină regulile SEVALIA (altfel paginile dau 404): verificare și reparare.
         $schedule->call(function (): void {
             $public = config('updates.public_path');
             if ($public && is_file($template = base_path('deploy/public_html/.htaccess'))) {
-                \App\Core\Support\Htaccess::write($public, (string) file_get_contents($template));
+                Htaccess::write($public, (string) file_get_contents($template));
             }
         })->everyFiveMinutes()->name('htaccess-sevalia')->withoutOverlapping(5);
+        // Semnalul orar către panoul VITIM AI: versiuni și spațiu liber, fără date ale clinicii. Fără cod de conectare nu pleacă nimic.
+        $schedule->call(fn () => Vitim::heartbeat())->hourly()->name('vitim-semnal')->withoutOverlapping(5);
     })
     ->withMiddleware(function (Middleware $middleware): void {
         // sevalia.ro ↔ www.sevalia.ro: o singură adresă (vezi CanonicalHost), înainte de orice altă procesare.
-        $middleware->prepend(\App\Core\Http\Middleware\CanonicalHost::class);
-        $middleware->web(append: [SecurityHeaders::class]);
+        $middleware->prepend(CanonicalHost::class);
+        // Vitim: completează, pe paginile publice indexabile, doar etichetele SEO care lipsesc (vezi docs/integrari/VITIM-AI.md).
+        $middleware->web(append: [SecurityHeaders::class, Vitim::class]);
         $middleware->alias([
             'panou' => EnsurePanelAccess::class,
             'reauth' => RequireReauthentication::class,
-            'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
-            'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
+            'permission' => PermissionMiddleware::class,
+            'role' => RoleMiddleware::class,
         ]);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('panou.dashboard'));

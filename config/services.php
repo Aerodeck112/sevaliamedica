@@ -28,6 +28,16 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // Legătura cu panoul VITIM AI (monitorizare și remedieri SEO). Fără cod, conectorul nu face nimic.
+    // Nu se trimit spre panou cereri, programări sau alte date ale pacienților.
+    'vitim' => [
+        'code' => env('VITIM_CONNECTION_CODE'),
+        'remote_fixes' => env('VITIM_REMOTE_FIXES', true),
+        // căi publice pe care HTML-ul nu se atinge niciodată (pe lângă /panou și paginile „noindex”)
+        'except' => ['p', 'p/*', 'tableta', 'tableta/*', 'feedback/*', 'autentificare', 'autentificare/*', 'asociere', 'asteptare', 'cerere',
+            'programare-online', 'parola-uitata', 'resetare-parola/*', 'multumim', 'reconfirmare'],
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
